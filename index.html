@@ -1,398 +1,1359 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5efe5">
-<title>O & N PARIS — L'élégance marocaine</title>
-<style>
-:root{--ivory:#f7f2e9;--cream:#eee5d7;--sand:#d8c5aa;--ink:#29231f;--muted:#766b60;--gold:#9b7848;--wine:#6b2638;--line:#dfd4c5}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,sans-serif}
-button,input,textarea,select{font:inherit}
-a{color:inherit;text-decoration:none;cursor:pointer}
-.topline{height:5px;background:var(--wine)}
-header{position:sticky;top:0;z-index:10;background:#f7f2e9ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{max-width:1240px;margin:auto;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{text-align:center;letter-spacing:4px;font:24px Georgia,serif}
-.brand small{display:block;font:9px Arial;letter-spacing:3px;margin-top:6px;color:var(--gold)}
-.navlinks{display:flex;gap:24px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
-.navright{display:flex;align-items:center;gap:12px}
-.lang{background:transparent;border:1px solid var(--line);padding:8px;color:var(--ink)}
-.ig{background:var(--wine);color:white;padding:12px 17px;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;border:0}
-.hero{max-width:1240px;margin:auto;padding:46px 26px 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
-.hero-copy{padding:35px 3vw}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
-h1,h2,h3{font-family:Georgia,serif;font-weight:400}
-.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.03;margin:20px 0}
-.hero p{color:var(--muted);line-height:1.9;max-width:420px;font-size:14px}
-.cta{display:inline-block;margin-top:18px;background:var(--wine);color:white;padding:16px 24px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
-.hero-image{height:min(650px,70vw);min-height:430px;position:relative;background:linear-gradient(145deg,#c9b49a,#eee3d2 55%,#a78e72);overflow:hidden}
-.hero-image:before{content:"";position:absolute;inset:7%;border:1px solid #fff9}
-.arch{position:absolute;left:17%;right:17%;top:9%;bottom:0;border:1px solid #f8f1e6aa;border-bottom:0;border-radius:50% 50% 0 0}
-.hero-image:after{content:"O & N";position:absolute;bottom:35px;left:0;right:0;text-align:center;color:#fff;font:38px Georgia;letter-spacing:9px}
-.hero-note{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#fff}
-.hero-note span{display:block;font:italic 22px Georgia}
-.hero-note strong{font-size:10px;letter-spacing:3px;font-weight:400}
-.marquee{border-block:1px solid var(--line);padding:17px;text-align:center;color:var(--gold);font:italic 16px Georgia;letter-spacing:2px}
-.section{max-width:1240px;margin:auto;padding:78px 26px}
-.section-head{text-align:center;margin-bottom:38px}
-.section-head h2{font-size:42px;margin:12px 0}
-.section-head p{color:var(--muted);font-size:13px}
-.filters{display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
-.filter{border:1px solid var(--line);background:transparent;padding:10px 17px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.filter.active{background:var(--ink);color:white}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.product-photo{position:relative;aspect-ratio:3/4;background:var(--cream);overflow:hidden}
-.product-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.placeholder{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#a18e79;background:linear-gradient(145deg,#eee4d6,#d9c8b2);text-align:center;padding:15px}
-.placeholder b{font:28px Georgia;letter-spacing:4px}
-.placeholder span{font-size:9px;letter-spacing:2px;margin-top:12px}
-.unique{position:absolute;top:12px;left:12px;background:var(--wine);color:white;padding:8px 10px;font-size:8px;letter-spacing:1.5px}
-.sold{position:absolute;bottom:12px;right:12px;background:#29231fdd;color:white;padding:8px 10px;font-size:8px}
-.product-info{padding:13px 2px}
-.product-info h3{font-size:20px;margin:0 0 7px}
-.product-info p{color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 10px}
-.price{font-size:13px;letter-spacing:1px}
-.order{display:inline-block;margin-top:12px;border-bottom:1px solid var(--gold);padding-bottom:5px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
-.story{background:#eee5d8}
-.story-inner{max-width:900px;margin:auto;text-align:center;padding:75px 26px}
-.story h2{font-size:42px;margin:14px 0}
-.story p{color:#6f6257;line-height:2;font-size:14px;max-width:680px;margin:20px auto}
-.footer{background:#29231f;color:#f7f2e9;padding:55px 25px;text-align:center}
-.footer .brand{font-size:25px}
-.footer p{font:italic 15px Georgia;color:#d8c5aa}
-.footer a{display:inline-block;margin-top:15px;border:1px solid #8f7960;padding:13px 20px;font-size:10px;letter-spacing:2px}
-.admin-launch{position:fixed;right:16px;bottom:16px;z-index:20;background:#29231f;color:#fff;border:0;border-radius:50px;padding:12px 17px;font-size:10px;letter-spacing:1px;box-shadow:0 5px 20px #0002}
-.modal{display:none;position:fixed;inset:0;z-index:30;background:#18141199;overflow:auto;padding:20px}
-.modal.open{display:block}
-.panel{max-width:900px;margin:3vh auto;background:var(--ivory);padding:25px}
-.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
-.panel h2{margin:0;font-size:29px}
-.close{border:0;background:transparent;font-size:26px}
-.admin-login{max-width:420px;margin:40px auto}
-.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
-.field label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fffdf9;padding:12px;color:var(--ink)}
-.field textarea{min-height:75px}
-.admin-btn{background:var(--wine);color:#fff;border:0;padding:12px 17px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.admin-list{display:grid;gap:9px;margin-top:20px}
-.admin-row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);padding:9px;background:#fffaf4}
-.admin-row img,.mini-placeholder{width:58px;height:68px;object-fit:cover;background:var(--cream)}
-.admin-row strong{font:17px Georgia}
-.admin-row small{display:block;color:var(--muted);margin-top:5px}
-.admin-row button{border:1px solid var(--line);background:transparent;padding:8px;font-size:10px}
-.note{font-size:11px;color:var(--muted);line-height:1.6}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-.hidden{display:none!important}
-@media(max-width:850px){
-.nav{padding:14px 16px}.navlinks{display:none}
-.hero{grid-template-columns:1fr;padding:25px 16px 45px;gap:20px}
-.hero-copy{padding:28px 8px}.hero-image{min-height:390px;height:110vw;max-height:560px}
-.grid{grid-template-columns:repeat(2,1fr);gap:16px}
-.section{padding:58px 16px}.section-head h2,.story h2{font-size:34px}
-.brand{font-size:20px}.formgrid{grid-template-columns:1fr}
-.admin-row{grid-template-columns:48px 1fr auto}
-.admin-row img,.mini-placeholder{width:48px;height:60px}
-}
-@media(max-width:390px){.grid{gap:10px}.product-info h3{font-size:17px}.ig{padding:10px;font-size:9px}}
-</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Caftany_paris — Haute Couture Marocaine & Pièces Uniques (Maroc • Paris)</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Luxury Beldi-Meets-Paris Palette & Typography Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FBF8F5',
+            linen: '#F3ECE4',
+            blush: '#EBD5CC',
+            rosegold: '#C89D8C',
+            espresso: '#241819',
+            burgundy: '#5A1E2D',
+            burgundyDeep: '#3E121D',
+            oliveBeldi: '#4B5642',
+            inkMuted: '#6D5F61'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            atelier: '0 16px 40px -16px rgba(36, 24, 25, 0.12)',
+            atelierHover: '0 24px 54px -16px rgba(90, 30, 45, 0.2)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FBF8F5;
+      color: #241819;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .glass-bar {
+      background: rgba(251, 248, 245, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .beldi-pattern {
+      background-image: radial-gradient(rgba(200, 157, 140, 0.22) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    @keyframes modalReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-reveal {
+      animation: modalReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Clean custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FBF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D8BDB2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5A1E2D;
+    }
+  </style>
 </head>
-<body>
-<div class="topline"></div>
-<header>
-<nav class="nav">
-<div class="navlinks">
-<a href="#collection" data-i="collection">Collection</a>
-<a href="#histoire" data-i="story">Notre histoire</a>
-</div>
-<a class="brand" href="#">O & N PARIS<small>DEUX SŒURS · UNE PASSION</small></a>
-<div class="navright">
-<select class="lang" id="language">
-<option value="fr">FR</option>
-<option value="ar">عربي</option>
-<option value="en">EN</option>
-</select>
-<a class="ig" href="https://www.instagram.com/caftany_paris/" target="_blank">Instagram ↗️</a>
-</div>
-</nav>
-</header>
+<body class="min-h-screen flex flex-col selection:bg-blush selection:text-burgundyDeep">
 
-<main>
-<section class="hero">
-<div class="hero-copy">
-<div class="eyebrow" data-i="eyebrow">L'élégance marocaine à Paris</div>
-<h1 data-i="heroTitle">L’héritage marocain,<br>l’allure parisienne.</h1>
-<p data-i="heroText">Des ensembles inspirés de notre patrimoine, imaginés avec une touche contemporaine. Chaque création est pensée comme une pièce à part.</p>
-<a class="cta" href="#collection" data-i="discover">Découvrir la collection</a>
-</div>
-<div class="hero-image">
-<div class="arch"></div>
-<div class="hero-note">
-<span>Tradition & modernité</span>
-<strong>O & N PARIS</strong>
-</div>
-</div>
-</section>
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-bar border-b border-rosegold/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#couche-1" class="flex items-center gap-3 min-w-0 group">
+        <span class="w-10 h-10 rounded-full bg-burgundy text-ivory flex items-center justify-center font-editorial italic text-xl shadow-sm group-hover:bg-burgundyDeep transition-colors shrink-0">
+          C
+        </span>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="font-editorial text-lg sm:text-xl font-semibold tracking-tight text-espresso">
+              Caftany_paris
+            </span>
+            <span class="hidden sm:inline-block text-[10px] uppercase tracking-[0.2em] px-2 py-0.5 rounded-full bg-linen border border-rosegold/50 text-burgundy font-semibold">
+              Maroc • Paris
+            </span>
+          </div>
+          <p class="text-[11px] text-inkMuted truncate">
+            Deux sœurs • Caftans Beldi & Pièces Uniques
+          </p>
+        </div>
+      </a>
 
-<div class="marquee">DEUX SŒURS, UNE PASSION — L'ÉLÉGANCE MAROCAINE</div>
+      <!-- 3-Layer Quick Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-inkMuted">
+        <a href="#couche-1" class="hover:text-burgundy transition-colors">1. Histoire & Âme</a>
+        <a href="#couche-2" class="hover:text-burgundy transition-colors">2. Collection (20 Modèles)</a>
+        <a href="#couche-3" class="hover:text-burgundy transition-colors">3. Espace Admin</a>
+      </nav>
 
-<section class="section" id="collection">
-<div class="section-head">
-<div class="eyebrow" data-i="selection">Sélection exclusive</div>
-<h2 data-i="collectionTitle">La collection</h2>
-<p data-i="collectionSub">Des pièces uniques, créées pour se distinguer.</p>
-</div>
-<div class="filters">
-<button class="filter active" data-filter="all" data-i="all">Tout voir</button>
-<button class="filter" data-filter="available" data-i="available">Disponible</button>
-<button class="filter" data-filter="sold" data-i="sold">Épuisé</button>
-</div>
-<div class="grid" id="productGrid"></div>
-</section>
+      <!-- Admin Session Status / Login Trigger -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="adminNavBadge" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-linen text-inkMuted border border-rosegold/40">
+          <span id="adminStatusDot" class="w-2 h-2 rounded-full bg-rosegold"></span>
+          <span id="adminStatusText">Mode Visiteur</span>
+        </span>
+        <button
+          id="navAdminBtn"
+          type="button"
+          onclick="handleAdminNavClick()"
+          class="rounded-full bg-burgundy text-ivory px-4 py-2 text-xs sm:text-sm font-medium hover:bg-burgundyDeep transition-colors cursor-pointer shadow-xs"
+        >
+          Compte Admin
+        </button>
+      </div>
+    </div>
+  </header>
 
-<section class="story" id="histoire">
-<div class="story-inner">
-<div class="eyebrow" data-i="ourStory">Notre histoire</div>
-<h2>Deux sœurs, une passion.</h2>
-<p data-i="storyText">O & N PARIS est née d'un amour partagé pour l'élégance marocaine. Nous célébrons la richesse de notre héritage à travers des ensembles au caractère unique, entre savoir-faire inspiré de nos traditions et sensibilité parisienne.</p>
-<div class="eyebrow">L'ÉLÉGANCE MAROCAINE</div>
-</div>
-</section>
-</main>
+  <main class="flex-1">
 
-<footer class="footer">
-<div class="brand">O & N PARIS</div>
-<p>Deux sœurs, une passion · L'élégance marocaine</p>
-<a href="https://www.instagram.com/caftany_paris/" target="_blank">SUIVEZ-NOUS SUR INSTAGRAM ↗️</a>
-</footer>
+    <!-- ===================================================================== -->
+    <!-- COUCHE 1 : PRÉSENTATION, DEUX SŒURS & HÉRITAGE MAROC -> PARIS        -->
+    <!-- ===================================================================== -->
+    <section id="couche-1" class="relative beldi-pattern border-b border-rosegold/40 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <!-- Layer Pill -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-linen border border-rosegold/60 text-burgundy text-xs font-semibold uppercase tracking-[0.16em]">
+            <span>Couche 01</span>
+            <span>•</span>
+            <span>Identité & Héritage</span>
+          </span>
+          <span class="text-xs sm:text-sm text-inkMuted italic font-editorial">
+            Mna'amla beldiya b l-ro7 dyal Paris • Pièces Uniques
+          </span>
+        </div>
 
-<button class="admin-launch" id="adminOpen">ADMIN</button>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Editorial Narrative -->
+          <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+            <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[3.4rem] font-semibold text-espresso leading-[1.12] tracking-tight">
+              Créé au <span class="italic text-burgundy">Maroc</span>, rayonné à <span class="italic text-burgundy">Paris</span> par deux sœurs passionnées.
+            </h1>
 
-<div class="modal" id="adminModal">
-<div class="panel">
-<div class="panel-head">
-<h2>Espace administration</h2>
-<button class="close" id="adminClose">×</button>
-</div>
+            <p class="text-sm sm:text-base lg:text-lg text-inkMuted leading-relaxed max-w-2xl">
+              <strong class="text-espresso font-semibold">Caftany_paris</strong> est né du dialogue entre deux sœurs unies par l'amour du geste authentique : la richesse du <strong class="text-espresso font-medium">beldi marocain</strong> — broderies ton sur ton, finitions main et étoffes nobles — et l'épure couture de <strong class="text-espresso font-medium">Paris</strong>.
+            </p>
 
-<div id="loginView" class="admin-login">
-<p class="note">Connectez-vous pour gérer les modèles, les prix, les photos et la disponibilité.</p>
-<div class="field">
-<label>Mot de passe administrateur</label>
-<input id="adminPassword" type="password" placeholder="Mot de passe">
-</div>
-<button class="admin-btn" id="loginBtn">Se connecter</button>
-<p class="note" id="loginError"></p>
-<p class="note">Mot de passe initial : <b>ONParis2026!</b> — changez-le après la première connexion dans les réglages.</p>
-</div>
+            <p class="text-sm sm:text-base text-inkMuted leading-relaxed max-w-2xl">
+              Chaque création est pensée comme une <strong class="text-burgundy font-semibold">Pièce Unique</strong> (ou série ultra-confidentielle), travaillée avec des coutures ton sur ton discrètes et raffinées, sans surcharge inutile, pour laisser parler la matière, le tombé et l'allure.
+            </p>
 
-<div id="dashboard" class="hidden">
-<div class="admin-actions">
-<button class="admin-btn" id="addProduct">+ Ajouter un modèle</button>
-<button class="admin-btn" id="changePass">Changer le mot de passe</button>
-<button class="admin-btn" id="logout">Déconnexion</button>
-</div>
-<p class="note">Les changements sont enregistrés dans ce navigateur uniquement. Pour une administration en ligne sécurisée depuis plusieurs appareils, il faudra connecter une base de données.</p>
+            <!-- Pillars Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+              <div class="rounded-2xl bg-ivory/95 border border-rosegold/55 p-4">
+                <p class="text-[11px] uppercase tracking-[0.16em] text-burgundy font-semibold">Deux Sœurs</p>
+                <p class="font-editorial text-base font-semibold text-espresso mt-1">Maroc ↔️ Paris</p>
+                <p class="text-xs text-inkMuted mt-1">Confection artisanale au Maroc & diffusion à Paris.</p>
+              </div>
+              <div class="rounded-2xl bg-ivory/95 border border-rosegold/55 p-4">
+                <p class="text-[11px] uppercase tracking-[0.16em] text-burgundy font-semibold">Signature</p>
+                <p class="font-editorial text-base font-semibold text-espresso mt-1">Pièces Uniques</p>
+                <p class="text-xs text-inkMuted mt-1">Chaque modèle a son identité propre et ses détails exclusifs.</p>
+              </div>
+              <div class="rounded-2xl bg-ivory/95 border border-rosegold/55 p-4">
+                <p class="text-[11px] uppercase tracking-[0.16em] text-oliveBeldi font-semibold">Finition</p>
+                <p class="font-editorial text-base font-semibold text-espresso mt-1">Ton sur Ton</p>
+                <p class="text-xs text-inkMuted mt-1">Point beldi délicat, velours, broderies & ceinture mejdoul.</p>
+              </div>
+            </div>
 
-<div id="editor" class="hidden">
-<h3 id="editorTitle">Nouveau modèle</h3>
-<div class="formgrid">
-<div class="field"><label>Nom du modèle</label><input id="pName" placeholder="Ex. Ensemble Safia"></div>
-<div class="field"><label>Prix (€)</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="89"></div>
-<div class="field">
-<label>Disponibilité</label>
-<select id="pStatus">
-<option value="available">Disponible</option>
-<option value="sold">Épuisé</option>
-</select>
-</div>
-<div class="field"><label>Catégorie / couleur</label><input id="pColor" placeholder="Beige, bleu..."></div>
-</div>
-<div class="field"><label>Description</label><textarea id="pDesc" placeholder="Décrivez le modèle..."></textarea></div>
-<div class="field"><label>Photo (choisir une image)</label><input id="pImage" type="file" accept="image/*"><input id="pImageUrl" placeholder="Ou coller le lien d'une image"></div>
-<div class="admin-actions">
-<button class="admin-btn" id="saveProduct">Enregistrer</button>
-<button class="filter" id="cancelEdit">Annuler</button>
-</div>
-</div>
-<div id="adminList" class="admin-list"></div>
-</div>
-</div>
-</div>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <a
+                href="#couche-2"
+                class="rounded-full bg-burgundy text-ivory px-6 py-3.5 text-sm font-medium text-center hover:bg-burgundyDeep transition-colors shadow-xs"
+              >
+                Découvrir les 20 Modèles (Couche 2)
+              </a>
+              <a
+                href="#couche-3"
+                class="rounded-full bg-linen border border-rosegold text-espresso px-6 py-3.5 text-sm font-medium text-center hover:bg-blush/50 transition-colors"
+              >
+                Gérer Prix & Photos en Admin (Couche 3)
+              </a>
+            </div>
+          </div>
 
-<script>
-const IG='https://www.instagram.com/caftany_paris/';
-const translations={
-fr:{collection:'Collection',story:'Notre histoire',eyebrow:"L'élégance marocaine à Paris",heroTitle:'L’héritage marocain,<br>l’allure parisienne.',heroText:'Des ensembles inspirés de notre patrimoine, imaginés avec une touche contemporaine. Chaque création est pensée comme une pièce à part.',discover:'Découvrir la collection',selection:'Sélection exclusive',collectionTitle:'La collection',collectionSub:'Des pièces uniques, créées pour se distinguer.',all:'Tout voir',available:'Disponible',sold:'Épuisé',ourStory:'Notre histoire',storyText:"O & N PARIS est née d'un amour partagé pour l'élégance marocaine. Nous célébrons la richesse de notre héritage à travers des ensembles au caractère unique, entre savoir-faire inspiré de nos traditions et sensibilité parisienne.",order:'Commander sur Instagram',unique:'PIÈCE UNIQUE',noPhoto:'VOTRE PHOTO ICI',empty:'Les nouveaux modèles arrivent bientôt.',price:'Prix sur demande'},
-en:{collection:'Collection',story:'Our story',eyebrow:'Moroccan elegance in Paris',heroTitle:'Moroccan heritage,<br>Parisian allure.',heroText:'Outfits inspired by our heritage, imagined with a contemporary touch. Each creation is designed to stand apart.',discover:'Discover the collection',selection:'Exclusive selection',collectionTitle:'The collection',collectionSub:'Unique pieces, created to stand out.',all:'View all',available:'Available',sold:'Sold out',ourStory:'Our story',storyText:'O & N PARIS was born from a shared love of Moroccan elegance. We celebrate our heritage through distinctive ensembles, blending traditional inspiration with a Parisian sensibility.',order:'Order on Instagram',unique:'UNIQUE PIECE',noPhoto:'YOUR PHOTO HERE',empty:'New designs coming soon.',price:'Price on request'},
-ar:{collection:'المجموعة',story:'قصتنا',eyebrow:'أناقة مغربية في باريس',heroTitle:'أصالة مغربية،<br>بأناقة باريسية.',heroText:'أطقم مستوحاة من تراثنا بلمسة عصرية. كل تصميم يحمل طابعه الخاص.',discover:'اكتشفي المجموعة',selection:'اختيار حصري',collectionTitle:'المجموعة',collectionSub:'قطع فريدة صممت لتتميّز.',all:'عرض الكل',available:'متوفر',sold:'نفد',ourStory:'قصتنا',storyText:'ولدت O & N PARIS من حب مشترك للأناقة المغربية. نحتفي بتراثنا من خلال أطقم مميزة تجمع بين روح التقاليد والذوق الباريسي.',order:'اطلبي عبر إنستغرام',unique:'قطعة فريدة',noPhoto:'صورتك هنا',empty:'موديلات جديدة قريباً.',price:'السعر عند الطلب'}
-};
+          <!-- Editorial Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-[2rem] bg-linen border border-rosegold/60 p-4 sm:p-5 shadow-atelier">
+              <div class="relative rounded-[1.5rem] overflow-hidden bg-espresso aspect-[4/5] flex items-end">
+                <img
+                  id="heroAtelierImg"
+                  src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=900&q=80"
+                  alt="Création caftan beldi raffiné Caftany_paris"
+                  onerror="handleImageError(this, 'Caftany_paris • Beldi & Paris')"
+                  class="w-full h-full object-cover opacity-90"
+                >
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent"></div>
+                <div class="relative z-10 p-5 sm:p-6 text-ivory space-y-2 w-full">
+                  <span class="inline-block text-[10px] uppercase tracking-[0.22em] px-2.5 py-1 rounded-full bg-burgundy/90 border border-rosegold/40 text-blush font-semibold">
+                    Atelier Caftany_paris
+                  </span>
+                  <h2 class="font-editorial text-2xl sm:text-3xl leading-tight">
+                    L'élégance beldi intemporelle, pensée pour aujourd'hui.
+                  </h2>
+                  <p class="text-xs sm:text-sm text-ivory/80">
+                    Modifiez instantanément les 20 modèles, leurs prix, leurs statuts Pièce Unique et leurs photos depuis votre espace Admin.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-let products=JSON.parse(localStorage.getItem('onparis_products')||'null');
-if(!products){
-products=Array.from({length:20},(_,i)=>({
-id:i+1,name:`Modèle ${String(i+1).padStart(2,'0')}`,
-price:'',color:'',
-desc:'Ajoutez les détails de ce modèle depuis votre espace admin.',
-status:'available',image:''
-}));
-save();
-}
-function save(){localStorage.setItem('onparis_products',JSON.stringify(products))}
-let lang='fr',filter='all',editId=null;
-const $=id=>document.getElementById(id);
-function t(k){return translations[lang][k]||translations.fr[k]||k}
+    <!-- ===================================================================== -->
+    <!-- COUCHE 2 : COLLECTION CURATÉE (20 MODÈLES / PIÈCES UNIQUES)          -->
+    <!-- ===================================================================== -->
+    <section id="couche-2" class="py-12 sm:py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-rosegold/40">
+      <!-- Layer Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="space-y-2">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-linen border border-rosegold/60 text-burgundy text-xs font-semibold uppercase tracking-[0.16em]">
+            <span>Couche 02</span>
+            <span>•</span>
+            <span>Collection & Détails (20 Modèles)</span>
+          </span>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-semibold text-espresso">
+            La Galerie des 20 Créations
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted max-w-2xl">
+            Chaque fiche présente la matière, la finition ton sur ton, le statut <strong class="text-burgundy">Pièce Unique</strong> et le prix. En mode Admin, cliquez directement sur <em>Modifier</em> sur n'importe quelle fiche.
+          </p>
+        </div>
 
-function render(){
-document.querySelectorAll('[data-i]').forEach(el=>{
-el.innerHTML=t(el.dataset.i);
-});
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-$('productGrid').innerHTML='';
-const list=products.filter(p=>filter==='all'||p.status===filter);
-if(!list.length){
-$('productGrid').innerHTML=`<p class="note">${t('empty')}</p>`;
-return;
-}
-list.forEach(p=>{
-const card=document.createElement('article');
-card.className='product';
-const photo=document.createElement('div');
-photo.className='product-photo';
-if(p.image){
-const img=document.createElement('img');
-img.src=p.image;img.alt=p.name;photo.appendChild(img);
-}else{
-const ph=document.createElement('div');
-ph.className='placeholder';
-ph.innerHTML=`<b>O & N</b><span>${t('noPhoto')}</span>`;
-photo.appendChild(ph);
-}
-const unique=document.createElement('span');
-unique.className='unique';unique.textContent=t('unique');photo.appendChild(unique);
-if(p.status==='sold'){
-const sold=document.createElement('span');
-sold.className='sold';sold.textContent=t('sold');photo.appendChild(sold);
-}
-const info=document.createElement('div');info.className='product-info';
-const name=document.createElement('h3');name.textContent=p.name||'O & N PARIS';
-const desc=document.createElement('p');desc.textContent=[p.color,p.desc].filter(Boolean).join(' · ');
-const price=document.createElement('div');price.className='price';price.textContent=p.price?`${p.price} €`:t('price');
-const order=document.createElement('a');order.className='order';order.href=IG;order.target='_blank';order.textContent=t('order');
-info.append(name,desc,price,order);card.append(photo,info);$('productGrid').appendChild(card);
-});
-}
+        <!-- Search & Filter Controls -->
+        <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
+          <input
+            id="collectionSearch"
+            type="text"
+            oninput="renderCollection()"
+            placeholder="Rechercher un modèle, tissu, couleur..."
+            class="rounded-full bg-white border border-rosegold/70 px-4 py-2.5 text-sm text-espresso placeholder:text-inkMuted/70 focus:outline-none focus:border-burgundy w-full sm:w-64"
+          >
+          <button
+            id="uniqueOnlyToggle"
+            type="button"
+            onclick="toggleUniqueOnly()"
+            class="rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer whitespace-nowrap bg-linen text-espresso border-rosegold/70 hover:bg-blush/50"
+          >
+            Pièces Uniques uniquement
+          </button>
+        </div>
+      </div>
 
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
-if(!b.dataset.filter)return;
-filter=b.dataset.filter;
-document.querySelectorAll('.filter[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
-render();
-}));
-$('language').addEventListener('change',e=>{lang=e.target.value;render()});
-$('adminOpen').onclick=()=>$('adminModal').classList.add('open');
-$('adminClose').onclick=()=>$('adminModal').classList.remove('open');
-$('adminModal').addEventListener('click',e=>{
-if(e.target===$('adminModal'))$('adminModal').classList.remove('open');
-});
+      <!-- Category Tabs -->
+      <div id="categoryTabs" class="flex flex-wrap items-center gap-2 mb-6">
+        <!-- Populated by JS -->
+      </div>
 
-function getPass(){return localStorage.getItem('onparis_admin_pass')||'ONParis2026!'}
-$('loginBtn').onclick=()=>{
-if($('adminPassword').value===getPass()){
-$('loginView').classList.add('hidden');
-$('dashboard').classList.remove('hidden');
-renderAdmin();
-}else $('loginError').textContent='Mot de passe incorrect.';
-};
-$('adminPassword').addEventListener('keydown',e=>{
-if(e.key==='Enter')$('loginBtn').click();
-});
-$('logout').onclick=()=>{
-$('dashboard').classList.add('hidden');
-$('loginView').classList.remove('hidden');
-$('adminPassword').value='';
-};
-$('changePass').onclick=()=>{
-const p=prompt('Nouveau mot de passe (8 caractères minimum)');
-if(p&&p.length>=8){
-localStorage.setItem('onparis_admin_pass',p);
-alert('Mot de passe modifié sur ce navigateur.');
-}else if(p)alert('Choisissez au moins 8 caractères.');
-};
+      <!-- Stats & Quick Actions Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b border-rosegold/35 text-xs sm:text-sm text-inkMuted">
+        <div class="flex items-center gap-4 flex-wrap">
+          <span id="modelsCountLabel" class="font-medium text-espresso">20 modèles affichés</span>
+          <span id="uniqueCountLabel" class="text-burgundy font-medium"></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="resetCollectionFilters()"
+            class="text-burgundy hover:underline font-medium cursor-pointer"
+          >
+            Réinitialiser filtres
+          </button>
+          <button
+            type="button"
+            onclick="openAdminOrAddModel()"
+            class="rounded-full bg-burgundy text-ivory px-3.5 py-1.5 text-xs font-medium hover:bg-burgundyDeep transition-colors cursor-pointer"
+          >
+            + Ajouter un modèle
+          </button>
+        </div>
+      </div>
 
-function renderAdmin(){
-$('adminList').innerHTML='';
-products.forEach(p=>{
-const row=document.createElement('div');row.className='admin-row';
-if(p.image){
-const img=document.createElement('img');img.src=p.image;row.appendChild(img);
-}else{
-const ph=document.createElement('div');ph.className='mini-placeholder';row.appendChild(ph);
-}
-const info=document.createElement('div');
-const strong=document.createElement('strong');strong.textContent=p.name;
-const small=document.createElement('small');
-small.textContent=(p.price?p.price+' €':'Prix à définir')+' · '+(p.status==='sold'?'Épuisé':'Disponible');
-info.append(strong,small);row.append(info);
-const actions=document.createElement('div');
-const edit=document.createElement('button');edit.textContent='Modifier';edit.onclick=()=>openEditor(p.id);
-const del=document.createElement('button');del.textContent='Supprimer';
-del.onclick=()=>{
-if(confirm('Supprimer ce modèle ?')){
-products=products.filter(x=>x.id!==p.id);save();renderAdmin();render();
-}
-};
-actions.append(edit,del);row.append(actions);$('adminList').append(row);
-});
-}
+      <!-- 20-Model Grid -->
+      <div id="modelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
 
-function openEditor(id=null){
-editId=id;
-const p=products.find(x=>x.id===id);
-$('editor').classList.remove('hidden');
-$('editorTitle').textContent=p?'Modifier le modèle':'Ajouter un modèle';
-$('pName').value=p?.name||'';
-$('pPrice').value=p?.price||'';
-$('pStatus').value=p?.status||'available';
-$('pColor').value=p?.color||'';
-$('pDesc').value=p?.desc||'';
-$('pImage').value='';
-$('pImageUrl').value=p?.image?.startsWith('http')?p.image:'';
-$('pImage').dataset.current=p?.image||'';
-$('editor').scrollIntoView({behavior:'smooth'});
-}
-$('addProduct').onclick=()=>openEditor();
-$('cancelEdit').onclick=()=>$('editor').classList.add('hidden');
+      <!-- Empty Filter State -->
+      <div id="noModelsMatch" class="hidden rounded-3xl bg-linen border border-rosegold/60 p-10 text-center space-y-3 mt-6">
+        <p class="font-editorial text-xl text-espresso">Aucun modèle ne correspond à ce filtre</p>
+        <p class="text-sm text-inkMuted">Essayez un autre mot-clé ou réinitialisez les filtres.</p>
+        <button
+          type="button"
+          onclick="resetCollectionFilters()"
+          class="rounded-full bg-burgundy text-ivory px-5 py-2.5 text-sm font-medium hover:bg-burgundyDeep transition-colors cursor-pointer"
+        >
+          Afficher les modèles
+        </button>
+      </div>
+    </section>
 
-$('saveProduct').onclick=()=>{
-const name=$('pName').value.trim();
-if(!name){alert('Ajoutez un nom de modèle.');return}
-const file=$('pImage').files[0];
-const url=$('pImageUrl').value.trim();
-const finish=image=>{
-const item={
-id:editId||Date.now(),name,
-price:$('pPrice').value.trim(),
-status:$('pStatus').value,
-color:$('pColor').value.trim(),
-desc:$('pDesc').value.trim(),
-image:image||''
-};
-if(editId)products=products.map(x=>x.id===editId?item:x);
-else products.push(item);
-save();$('editor').classList.add('hidden');renderAdmin();render();
-};
-if(file){
-const reader=new FileReader();
-reader.onload=()=>finish(reader.result);
-reader.readAsDataURL(file);
-}else finish(url||$('pImage').dataset.current||'');
-};
-render();
-</script>
-</body>
-</html>
+    <!-- ===================================================================== -->
+    <!-- COUCHE 3 : COMPTE ADMIN & GESTION EN DIRECT (SANS TOUCHER AU CODE)    -->
+    <!-- ===================================================================== -->
+    <section id="couche-3" class="py-12 sm:py-16 lg:py-20 bg-linen/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Layer Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory border border-rosegold/70 text-burgundy text-xs font-semibold uppercase tracking-[0.16em]">
+              <span>Couche 03</span>
+              <span>•</span>
+              <span>Compte Admin & Édition Live</span>
+            </span>
+            <h2 class="font-editorial text-2xl sm:text-4xl font-semibold text-espresso">
+              Atelier Admin — Prix, Photos & Modèles sans Code
+            </h2>
+            <p class="text-sm sm:text-base text-inkMuted max-w-2xl">
+              Connectez-vous à votre session Admin pour ajouter un modèle, modifier le prix, changer le statut <strong>Pièce Unique</strong>, importer une photo depuis votre appareil ou supprimer une pièce. Tout est sauvegardé automatiquement dans votre navigateur.
+            </p>
+          </div>
+
+          <div id="adminSessionActions" class="flex flex-wrap items-center gap-2.5">
+            <!-- Populated dynamically based on auth state -->
+          </div>
+        </div>
+
+        <!-- Admin Login Gate (Shown when logged out) -->
+        <div id="adminLoginBox" class="rounded-3xl bg-ivory border border-rosegold/70 p-6 sm:p-8 shadow-atelier grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="text-xs uppercase tracking-[0.2em] text-burgundy font-semibold">Accès Sécurisé • Session Admin</span>
+            <h3 class="font-editorial text-2xl sm:text-3xl text-espresso font-semibold">
+              Connectez-vous à votre compte Caftany_paris
+            </h3>
+            <p class="text-sm text-inkMuted leading-relaxed">
+              Plus besoin d'ouvrir l'éditeur de code pour changer un tarif, ajouter un caftan ou remplacer une photo. Entrez simplement le code administrateur ci-dessous (ou cliquez sur <em>Remplir le code</em>).
+            </p>
+
+            <!-- Admin Code Box -->
+            <div class="rounded-2xl bg-linen border border-rosegold/70 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.16em] text-inkMuted font-semibold">Code Admin Actuel</p>
+                <p class="font-mono text-base sm:text-lg font-bold text-burgundy tracking-wider mt-0.5">
+                  CAFTANY2026
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="fillDemoAdminCode()"
+                class="rounded-full bg-ivory hover:bg-blush/60 border border-rosegold text-espresso px-4 py-2 text-xs font-semibold transition-colors cursor-pointer self-start sm:self-center"
+              >
+                Remplir le code automatiquement
+              </button>
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="flex flex-col sm:flex-row gap-3 pt-1">
+              <input
+                id="adminCodeInput"
+                type="password"
+                required
+                placeholder="Entrez le code admin (ex. CAFTANY2026)"
+                class="flex-1 rounded-full bg-white border border-rosegold px-4 py-3 text-sm text-espresso focus:outline-none focus:border-burgundy"
+              >
+              <button
+                type="submit"
+                class="rounded-full bg-burgundy text-ivory px-6 py-3 text-sm font-semibold hover:bg-burgundyDeep transition-colors cursor-pointer shadow-xs"
+              >
+                Ouvrir la session Admin
+              </button>
+            </form>
+            <p id="adminLoginError" class="hidden text-xs text-burgundyDeep font-medium"></p>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-linen/90 border border-rosegold/55 p-5 sm:p-6 space-y-3">
+            <h4 class="font-editorial text-lg font-semibold text-espresso">Ce que vous pouvez faire en direct :</h4>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-inkMuted">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-burgundy text-ivory text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-espresso">Modifier les prix</strong> en 1 clic (ex. passer un caftan de 480 € à 520 € ou sur demande).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-burgundy text-ivory text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-espresso">Ajouter ou supprimer des photos</strong> via fichier image (galerie téléphone/PC) ou lien URL, sans toucher au code.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-burgundy text-ivory text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-espresso">Ajouter ou retirer des modèles</strong> (jusqu'à 20+ créations) et activer/désactiver le badge <em>Pièce Unique</em>.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-burgundy text-ivory text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">✓</span>
+                <span><strong class="text-espresso">Changer le code Admin</strong> ou exporter/importer une sauvegarde JSON à tout moment.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Admin Dashboard (Shown when logged in) -->
+        <div id="adminDashboard" class="hidden space-y-8 animate-reveal">
+          <!-- Top Admin Toolbar -->
+          <div class="rounded-3xl bg-ivory border border-rosegold/70 p-5 sm:p-6 shadow-atelier flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-oliveBeldi"></span>
+                <span class="text-xs uppercase tracking-[0.16em] text-oliveBeldi font-bold">Session Admin Active</span>
+              </div>
+              <h3 class="font-editorial text-xl sm:text-2xl font-semibold text-espresso">
+                Gestion en temps réel du catalogue Caftany_paris
+              </h3>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onclick="openModelEditor(null)"
+                class="rounded-full bg-burgundy text-ivory px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-burgundyDeep transition-colors cursor-pointer"
+              >
+                + Nouveau modèle
+              </button>
+              <button
+                type="button"
+                onclick="exportCatalogJson()"
+                class="rounded-full bg-linen hover:bg-blush/60 border border-rosegold text-espresso px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+              >
+                Exporter JSON
+              </button>
+              <label class="rounded-full bg-linen hover:bg-blush/60 border border-rosegold text-espresso px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+                <span>Importer JSON</span>
+                <input type="file" accept=".json,application/json" onchange="importCatalogJson(event)" class="hidden">
+              </label>
+              <button
+                type="button"
+                onclick="restoreDefault20Models()"
+                class="rounded-full bg-ivory hover:bg-blush/50 border border-rosegold/80 text-inkMuted px-4 py-2.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+              >
+                Réinitialiser 20 modèles
+              </button>
+              <button
+                type="button"
+                onclick="logoutAdmin()"
+                class="rounded-full bg-espresso text-ivory px-4 py-2.5 text-xs sm:text-sm font-medium hover:bg-burgundyDeep transition-colors cursor-pointer"
+              >
+                Déconnexion
+              </button>
+            </div>
+          </div>
+
+          <!-- Admin Security & Brand Quick Settings -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Change Admin Code Card -->
+            <form onsubmit="handleChangeAdminPin(event)" class="rounded-3xl bg-ivory border border-rosegold/65 p-5 sm:p-6 space-y-4">
+              <div>
+                <h4 class="font-editorial text-lg font-semibold text-espresso">Modifier le code d'accès Admin</h4>
+                <p class="text-xs text-inkMuted mt-0.5">Personnalisez votre code secret sans toucher au fichier HTML.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="newAdminPinInput"
+                  type="text"
+                  required
+                  minlength="4"
+                  placeholder="Nouveau code admin (min. 4 caractères)"
+                  class="flex-1 rounded-xl bg-white border border-rosegold/80 px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-burgundy"
+                >
+                <button
+                  type="submit"
+                  class="rounded-xl bg-burgundy text-ivory px-4 py-2.5 text-xs sm:text-sm font-medium hover:bg-burgundyDeep transition-colors cursor-pointer shrink-0"
+                >
+                  Enregistrer code
+                </button>
+              </div>
+            </form>
+
+            <!-- WhatsApp & Story Quick Settings -->
+            <form onsubmit="handleStudioSettingsSave(event)" class="rounded-3xl bg-ivory border border-rosegold/65 p-5 sm:p-6 space-y-4">
+              <div>
+                <h4 class="font-editorial text-lg font-semibold text-espresso">WhatsApp Commandes (Maroc / Paris)</h4>
+                <p class="text-xs text-inkMuted mt-0.5">Numéro utilisé pour les demandes de commande & essayage.</p>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <input
+                  id="studioWaInput"
+                  type="text"
+                  required
+                  placeholder="Ex. 33612345678 ou 212612345678"
+                  class="flex-1 rounded-xl bg-white border border-rosegold/80 px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-burgundy"
+                >
+                <button
+                  type="submit"
+                  class="rounded-xl bg-burgundy text-ivory px-4 py-2.5 text-xs sm:text-sm font-medium hover:bg-burgundyDeep transition-colors cursor-pointer shrink-0"
+                >
+                  Mettre à jour
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Live Models Management Table / Cards -->
+          <div class="rounded-3xl bg-ivory border border-rosegold/70 p-5 sm:p-6 shadow-atelier space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-editorial text-xl font-semibold text-espresso">Liste des Modèles (Édition Rapide)</h4>
+                <p class="text-xs text-inkMuted">Modifiez un prix directement ou cliquez sur <em>Éditer / Photo</em> pour gérer l'image, le titre, le tissu ou supprimer le modèle.</p>
+              </div>
+              <span id="adminTotalBadge" class="text-xs font-semibold px-3 py-1 rounded-full bg-linen border border-rosegold/60 text-burgundy self-start sm:self-auto">
+                20 modèles enregistrés
+              </span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="border-b border-rosegold/50 text-[11px] uppercase tracking-[0.14em] text-inkMuted">
+                    <th class="py-3 pr-3">Modèle & Photo</th>
+                    <th class="py-3 px-3">Univers</th>
+                    <th class="py-3 px-3">Statut</th>
+                    <th class="py-3 px-3">Prix (Rapide)</th>
+                    <th class="py-3 pl-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminModelsTableBody" class="divide-y divide-rosegold/30 text-sm">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-espresso text-ivory py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-burgundy text-ivory flex items-center justify-center font-editorial italic">C</span>
+          <span class="font-editorial text-xl font-semibold">Caftany_paris</span>
+        </div>
+        <p class="text-xs text-ivory/75 max-w-md">
+          Création beldi au Maroc • Présence & commandes à Paris • Deux sœurs, Pièces Uniques & coutures ton sur ton.
+        </p>
+      </div>
+      <div class="text-xs text-ivory/70">
+        Architecture en 3 couches • Édition Admin en direct
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1 : DÉTAIL D'UN MODÈLE / COMMANDE WHATSAPP                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="modelDetailModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-2xl rounded-3xl bg-ivory border border-rosegold shadow-atelierHover overflow-hidden animate-reveal max-h-[92vh] overflow-y-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 bg-linen relative min-h-[260px]">
+          <img
+            id="detailImg"
+            src=""
+            alt=""
+            class="w-full h-full object-cover"
+          >
+          <span id="detailUniqueBadge" class="hidden absolute top-3 left-3 px-3 py-1 rounded-full bg-burgundy text-ivory text-[10px] font-bold uppercase tracking-[0.16em]">
+            Pièce Unique
+          </span>
+        </div>
+        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p id="detailCategory" class="text-[11px] uppercase tracking-[0.16em] text-burgundy font-semibold"></p>
+                <h3 id="detailName" class="font-editorial text-2xl font-semibold text-espresso mt-0.5"></h3>
+              </div>
+              <button
+                type="button"
+                onclick="closeDetailModal()"
+                aria-label="Fermer"
+                class="w-8 h-8 rounded-full bg-linen hover:bg-blush text-espresso flex items-center justify-center cursor-pointer shrink-0"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p id="detailPrice" class="font-editorial text-xl font-semibold text-burgundy"></p>
+            <p id="detailDescription" class="text-xs sm:text-sm text-inkMuted leading-relaxed"></p>
+
+            <div class="rounded-2xl bg-linen/80 border border-rosegold/50 p-3.5 space-y-1.5 text-xs">
+              <p><strong class="text-espresso">Matière & Finition :</strong> <span id="detailFabric" class="text-inkMuted"></span></p>
+              <p><strong class="text-espresso">Origine & Diffusion :</strong> <span class="text-inkMuted">Confectionné au Maroc • Disponible à Paris & livraison</span></p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <a
+              id="detailWhatsAppLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 rounded-full bg-burgundy text-ivory px-4 py-3 text-xs sm:text-sm font-semibold text-center hover:bg-burgundyDeep transition-colors"
+            >
+              Commander / Infos WhatsApp
+            </a>
+            <button
+              id="detailEditBtn"
+              type="button"
+              class="rounded-full bg-linen hover:bg-blush/60 border border-rosegold text-espresso px-4 py-3 text-xs sm:text-sm font-medium cursor-pointer"
+            >
+              Modifier (Admin)
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2 : AJOUTER / MODIFIER UN MODÈLE + PHOTO (ADMIN SESSION)        -->
+  <!-- ===================================================================== -->
+  <div
+    id="modelEditorModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/60 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-xl rounded-3xl bg-ivory border border-rosegold shadow-atelierHover p-6 sm:p-7 animate-reveal max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-5">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-semibold">Session Admin • Catalogue</span>
+          <h3 id="editorModalTitle" class="font-editorial text-2xl font-semibold text-espresso mt-0.5">
+            Modifier le modèle
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeModelEditor()"
+          aria-label="Fermer"
+          class="w-8 h-8 rounded-full bg-linen hover:bg-blush text-espresso flex items-center justify-center cursor-pointer shrink-0"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="modelEditorForm" onsubmit="handleSaveModelForm(event)" class="space-y-4">
+        <input type="hidden" id="editModelId">
+
+        <div>
+          <label for="editModelName" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1">
+            Nom du modèle *
+          </label>
+          <input
+            id="editModelName"
+            type="text"
+            required
+            placeholder="Ex. Caftan Beldi Velours Émeraude"
+            class="w-full rounded-xl bg-white border border-rosegold/80 px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-burgundy"
+          >
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="editModelCategory" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1">
+              Univers / Catégorie
+            </label>
+            <select
+              id="editModelCategory"
+              class="w-full rounded-xl bg-white border border-rosegold/80 px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-burgundy"
+            >
+              <option value="Velours Beldi">Velours Beldi</option>
+              <option value="Soie & Broderie">Soie & Broderie</option>
+              <option value="Caftan Moderne Paris">Caftan Moderne Paris</option>
+              <option value="Ensembles & Mejdoul">Ensembles & Mejdoul</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="editModelPrice" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1">
+              Prix affiché *
+            </label>
+            <input
+              id="editModelPrice"
+              type="text"
+              required
+              placeholder="Ex. 540 € ou 5 800 MAD"
+              class="w-full rounded-xl bg-white border border-rosegold/80 px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-burgundy"
+            >
+          </div>
+        </div>
+
+        <div>
+          <label for="editModelFabric" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1">
+            Matière & Finition ton sur ton
+          </label>
+          <input
+            id="editModelFabric"
+            type="text"
+            placeholder="Ex. Velours de soie, sfifa & aâkad ton sur ton, ceinture mejdoul"
+            class="w-full rounded-xl bg-white border border-rosegold/80 px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-burgundy"
+          >
+        </div>
+
+        <div>
+          <label for="editModelDesc" class="block text-xs font-semibold uppercase tracking-wider text-espresso mb-1">
+            Description éditoriale
+          </label>
+          <textarea
+            id="editModelDesc"
+            rows="2"
+            placeholder="Courte présentation de la pièce..."
+            class="w-full rounded-xl bg-white border border-rosegold/80 px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-burgundy"
+          ></textarea>
+        </div>
+
+        <!-- Photo Management: Upload File OR URL OR Remove Photo -->
+        <div class="rounded-2xl bg-linen/85 border border-rosegold/60 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-espresso">Photo du modèle (sans code)</span>
+            <button
+              type="button"
+              onclick="clearEditorPhoto()"
+              class="text-xs text-burgundy hover:underline font-medium cursor-pointer"
+            >
+              Retirer la photo
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <img
+              id="editorPhotoPreview"
+              src=""
+              alt="Aperçu modèle"
+              class="w-20 h-24 rounded-xl object-cover bg-ivory border border-rosegold/60 shrink-0"
+            >
+            <div class="flex-1 w-full space-y-2">
+              <label class="inline-flex items-center gap-2 rounded-full bg-ivory hover:bg-blush/60 border border-rosegold px-3.5 py-1.5 text-xs font-semibold text-espresso cursor-pointer">
+                <span>Choisir une photo (fichier)</span>
+                <input
+                  id="editPhotoFileInput"
+                  type="file"
+                  accept="image/*"
+                  onchange="handlePhotoFileUpload(event)"
+                  class="hidden"
+                >
+              </label>
+              <input
+                id="editModelImageUrl"
+                type="text"
+                oninput="syncPreviewFromUrl()"
+                placeholder="Ou coller un lien image (https://...)"
+                class="w-full rounded-xl bg-white border border-rosegold/75 px-3 py-2 text-xs text-espresso focus:outline-none focus:border-burgundy"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Pièce Unique Toggle -->
+        <label class="flex items-center justify-between rounded-2xl bg-linen/70 border border-rosegold/55 px-4 py-3 cursor-pointer">
+          <div>
+            <span class="text-sm font-semibold text-espresso block">Marquer comme « Pièce Unique »</span>
+            <span class="text-xs text-inkMuted">Affiche le badge exclusif Pièce Unique sur la fiche du modèle.</span>
+          </div>
+          <input
+            id="editModelUnique"
+            type="checkbox"
+            class="w-5 h-5 accent-burgundy rounded cursor-pointer"
+          >
+        </label>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button
+            type="submit"
+            class="flex-1 rounded-full bg-burgundy text-ivory px-5 py-3 text-sm font-semibold hover:bg-burgundyDeep transition-colors cursor-pointer"
+          >
+            Enregistrer les modifications
+          </button>
+          <button
+            type="button"
+            onclick="closeModelEditor()"
+            class="rounded-full bg-linen border border-rosegold text-espresso px-5 py-3 text-sm font-medium hover:bg-blush/50 transition-colors cursor-pointer"
+          >
+            Annuler
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Banner (No alert() anywhere) -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-burgundyDeep text-ivory px-4 py-3 shadow-atelierHover text-xs sm:text-sm font-medium items-center gap-2.5 animate-reveal"
+  >
+    <span class="w-2 h-2 rounded-full bg-blush shrink-0"></span>
+    <span id="toastText">Enregistré.</span>
+  </div>
+
+  <script>
+    /**
+     * Storage keys for localStorage persistence so admin edits,
+     * added/deleted models, custom photos, and admin PIN survive page reloads
+     * without ever modifying source code.
+     */
+    const STORAGE_KEYS = {
+      MODELS: 'caftany_paris_models_v1',
+      ADMIN_PIN: 'caftany_paris_admin_pin_v1',
+      ADMIN_SESSION: 'caftany_paris_admin_logged_in_v1',
+      WHATSAPP: 'caftany_paris_wa_v1'
+    };
+
+    const DEFAULT_ADMIN_PIN = 'CAFTANY2026';
+    const DEFAULT_WHATSAPP = '33600000000';
+
+    const CATEGORIES = [
+      'Tous',
+      'Velours Beldi',
+      'Soie & Broderie',
+      'Caftan Moderne Paris',
+      'Ensembles & Mejdoul'
+    ];
+
+    /**
+     * Generates 20 distinct initial Caftany_paris garment models crafted in Morocco
+     * and presented for Paris & international clientele.
+     */
+    function buildDefault20Models() {
+      const photoPool = [
+        'https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1610030469983-98e56b697358?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+        'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=80'
+      ];
+
+      const baseModels = [
+        { name: 'Modèle 01 — Caftan Beldi Nacre & Ivoire', cat: 'Soie & Broderie', price: '520 €', unique: true, fabric: 'Crêpe de soie ivoire, sfifa & aâkad ton sur ton', desc: 'Ligne fluide travaillée au Maroc avec finitions ton sur ton et allure épurée pensée pour Paris.' },
+        { name: 'Modèle 02 — Velours Beldi Vert Olive', cat: 'Velours Beldi', price: '590 €', unique: true, fabric: 'Velours souple vert olive, passementerie ton sur ton', desc: 'Profondeur du velours beldi et broderie discrète réalisée à la main par nos artisans.' },
+        { name: 'Modèle 03 — Caftan Rose Poudré Paris', cat: 'Caftan Moderne Paris', price: '480 €', unique: true, fabric: 'Mousseline & satin rose poudré, couture ton sur ton', desc: 'Tombé aérien et coupe contemporaine inspirée des ateliers parisiens sur base beldi.' },
+        { name: 'Modèle 04 — Ensemble Mejdoul Bordeaux', cat: 'Ensembles & Mejdoul', price: '640 €', unique: true, fabric: 'Tissu bordeaux profond, ceinture mejdoul tressée main', desc: 'Pièce structurée avec ceinture mejdoul authentique et finitions ton sur ton soignées.' },
+        { name: 'Modèle 05 — Caftan Lin & Fil d’Or Doux', cat: 'Soie & Broderie', price: '460 €', unique: false, fabric: 'Lin lavé naturel, broderie beldi ton sur ton', desc: 'Fraîcheur du lin et délicatesse du point traditionnel pour les réceptions lumineuses.' },
+        { name: 'Modèle 06 — Velours Nocturne Espresso', cat: 'Velours Beldi', price: '610 €', unique: true, fabric: 'Velours espresso, aâkad & sfifa ton sur ton', desc: 'Éclat sobre et tenue impeccable, confectionné au Maroc en exemplaire unique.' },
+        { name: 'Modèle 07 — Silhouette Rive Gauche Crème', cat: 'Caftan Moderne Paris', price: '495 €', unique: false, fabric: 'Fluide crème, manches évasées & surpiqûre ton sur ton', desc: 'Alliance minimaliste entre coupe moderne et savoir-faire ancestral des deux sœurs.' },
+        { name: 'Modèle 08 — Caftan Sable & Mejdoul', cat: 'Ensembles & Mejdoul', price: '550 €', unique: true, fabric: 'Sable doré doux, ceinture mejdoul & finitions main', desc: 'Nuance chaleureuse et ceinture tressée qui souligne la taille avec finesse.' },
+        { name: 'Modèle 09 — Broderie Ton sur Ton Cendre', cat: 'Soie & Broderie', price: '510 €', unique: true, fabric: 'Satin cendre, broderie ton sur ton minutieuse', desc: 'Jeu de relief subtil tout en nuance, signature discrète de Caftany_paris.' },
+        { name: 'Modèle 10 — Caftan Velours Terre de Sienne', cat: 'Velours Beldi', price: '580 €', unique: false, fabric: 'Velours terre de sienne, bordure beldi ton sur ton', desc: 'Chaleur de la matière et souplesse du mouvement du Maroc jusqu’à Paris.' },
+        { name: 'Modèle 11 — Coupe Épurée Champagne', cat: 'Caftan Moderne Paris', price: '530 €', unique: true, fabric: 'Organza & doublure champagne, finitions invisibles', desc: 'Équilibre entre légèreté parisienne et richesse textile marocaine.' },
+        { name: 'Modèle 12 — Mejdoul & Soie Amande', cat: 'Ensembles & Mejdoul', price: '575 €', unique: true, fabric: 'Soie amande, ceinture mejdoul ton sur ton', desc: 'Douceur chromatique et tressage artisanal pour une allure singulière.' },
+        { name: 'Modèle 13 — Caftan Beldi Bleu Nuit Doux', cat: 'Soie & Broderie', price: '540 €', unique: false, fabric: 'Crêpe nuit, aâkad ton sur ton main', desc: 'Élégance discrète et tombé fluide conçu pour durer au-delà des saisons.' },
+        { name: 'Modèle 14 — Velours Rose Antique', cat: 'Velours Beldi', price: '600 €', unique: true, fabric: 'Velours rose antique, finitions ton sur ton', desc: 'Teinte féminine poudrée sublimée par la richesse tactile du velours.' },
+        { name: 'Modèle 15 — Caftan Atelier Marais', cat: 'Caftan Moderne Paris', price: '505 €', unique: false, fabric: 'Crêpe lourd ivoire, lignes architecturales sobres', desc: 'Esthétique minimaliste fidèle à l’esprit des deux sœurs entre Maroc et Paris.' },
+        { name: 'Modèle 16 — Parure & Ceinture Mejdoul Prune', cat: 'Ensembles & Mejdoul', price: '620 €', unique: true, fabric: 'Tissu prune profond, mejdoul artisanal ton sur ton', desc: 'Pièce de caractère au tressage soigné, réalisée en pièce unique.' },
+        { name: 'Modèle 17 — Caftan Beldi Fleur de Coton', cat: 'Soie & Broderie', price: '470 €', unique: false, fabric: 'Coton & soie blancs, broderie beldi ton sur ton', desc: 'Pureté des lignes et travail minutieux des coutures ton sur ton.' },
+        { name: 'Modèle 18 — Velours Sauge & Beldi', cat: 'Velours Beldi', price: '585 €', unique: true, fabric: 'Velours sauge, sfifa & aâkad ton sur ton', desc: 'Harmonie naturelle et finition main pour une silhouette unique.' },
+        { name: 'Modèle 19 — Caftan Couture Parisienne Miel', cat: 'Caftan Moderne Paris', price: '525 €', unique: false, fabric: 'Soie miel doré, coupe fluide & ton sur ton', desc: 'Lumière dorée et coupe élégante adaptée aux cérémonies comme aux soirées.' },
+        { name: 'Modèle 20 — Création Signature Deux Sœurs', cat: 'Ensembles & Mejdoul', price: '660 €', unique: true, fabric: 'Étoffe d’exception, mejdoul & broderie main ton sur ton', desc: 'Pièce unique emblématique réunissant l’âme beldi du Maroc et l’élégance de Paris.' }
+      ];
+
+      return baseModels.map((m, idx) => ({
+        id: `model-${idx + 1}-${Date.now().toString(36).slice(-3)}`,
+        name: m.name,
+        category: m.cat,
+        price: m.price,
+        isUnique: m.unique,
+        fabric: m.fabric,
+        description: m.desc,
+        image: photoPool[idx % photoPool.length]
+      }));
+    }
+
+    // Application State
+    let models = [];
+    let activeCategory = 'Tous';
+    let uniqueOnly = false;
+    let isAdminLoggedIn = false;
+    let editorPhotoDataUrl = '';
+
+    /**
+     * Loads persistent data from localStorage safely
+     */
+    function loadState() {
+      try {
+        const savedModels = localStorage.getItem(STORAGE_KEYS.MODELS);
+        if (savedModels) {
+          const parsed = JSON.parse(savedModels);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            models = parsed;
+          } else {
+            models = buildDefault20Models();
+            saveModels();
+          }
+        } else {
+          models = buildDefault20Models();
+          saveModels();
+        }
+      } catch (e) {
+        models = buildDefault20Models();
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.ADMIN_PIN)) {
+        localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, DEFAULT_ADMIN_PIN);
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.WHATSAPP)) {
+        localStorage.setItem(STORAGE_KEYS.WHATSAPP, DEFAULT_WHATSAPP);
+      }
+
+      isAdminLoggedIn = localStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true';
+    }
+
+    function saveModels() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MODELS, JSON.stringify(models));
+      } catch (e) {
+        showToast('Attention : espace de stockage plein (réduisez la taille de la photo).');
+      }
+    }
+
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || DEFAULT_ADMIN_PIN;
+    }
+
+    function getStudioWhatsApp() {
+      return localStorage.getItem(STORAGE_KEYS.WHATSAPP) || DEFAULT_WHATSAPP;
+    }
+
+    /**
+     * Generates a clean SVG data-URI fallback when an external photo fails to load
+     */
+    function handleImageError(imgEl, label = 'Caftany_paris') {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800"><rect width="600" height="800" fill="#F3ECE4"/><rect x="36" y="36" width="528" height="728" rx="28" fill="none" stroke="#C89D8C" stroke-width="2"/><text x="300" y="385" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#5A1E2D">${escapeXml(label)}</text><text x="300" y="425" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="3" fill="#6D5F61">MAROC • PARIS</text></svg>`;
+      imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function escapeXml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Renders Layer 2 Category Tabs & 20-Model Grid
+     */
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = '';
+
+      CATEGORIES.forEach((cat) => {
+        const selected = activeCategory === cat;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat === 'Tous' ? `Tous (${models.length})` : cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategoryTabs();
+          renderCollection();
+        };
+        btn.className = selected
+          ? 'rounded-full bg-burgundy text-ivory px-4 py-2 text-xs sm:text-sm font-medium cursor-pointer transition-colors'
+          : 'rounded-full bg-linen hover:bg-blush/55 text-espresso border border-rosegold/70 px-4 py-2 text-xs sm:text-sm font-medium cursor-pointer transition-colors';
+        container.appendChild(btn);
+      });
+    }
+
+    function toggleUniqueOnly() {
+      uniqueOnly = !uniqueOnly;
+      const btn = document.getElementById('uniqueOnlyToggle');
+      if (uniqueOnly) {
+        btn.className = 'rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold border transition-colors cursor-pointer whitespace-nowrap bg-burgundy text-ivory border-burgundy';
+      } else {
+        btn.className = 'rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer whitespace-nowrap bg-linen text-espresso border-rosegold/70 hover:bg-blush/50';
+      }
+      renderCollection();
+    }
+
+    function resetCollectionFilters() {
+      activeCategory = 'Tous';
+      uniqueOnly = false;
+      const searchEl = document.getElementById('collectionSearch');
+      if (searchEl) searchEl.value = '';
+      const btn = document.getElementById('uniqueOnlyToggle');
+      if (btn) {
+        btn.className = 'rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-colors cursor-pointer whitespace-nowrap bg-linen text-espresso border-rosegold/70 hover:bg-blush/50';
+      }
+      renderCategoryTabs();
+      renderCollection();
+    }
+
+    function buildModelWhatsAppUrl(model) {
+      const phone = getStudioWhatsApp();
+      const uniqueTag = model.isUnique ? ' (Pièce Unique)' : '';
+      const text = `Bonjour Caftany_paris, je souhaite des informations ou commander : ${model.name}${uniqueTag} — Prix : ${model.price}.`;
+      return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderCollection() {
+      const grid = document.getElementById('modelsGrid');
+      const emptyBox = document.getElementById('noModelsMatch');
+      const countLabel = document.getElementById('modelsCountLabel');
+      const uniqueLabel = document.getElementById('uniqueCountLabel');
+      const query = (document.getElementById('collectionSearch').value || '').trim().toLowerCase();
+
+      const filtered = models.filter((m) => {
+        const matchCat = activeCategory === 'Tous' || m.category === activeCategory;
+        const matchUnique = !uniqueOnly || Boolean(m.isUnique);
+        const matchSearch =
+          !query ||
+          m.name.toLowerCase().includes(query) ||
+          m.category.toLowerCase().includes(query) ||
+          (m.fabric || '').toLowerCase().includes(query) ||
+          (m.description || '').toLowerCase().includes(query) ||
+          (m.price || '').toLowerCase().includes(query);
+        return matchCat && matchUnique && matchSearch;
+      });
+
+      const totalUniques = models.filter((m) => m.isUnique).length;
+      countLabel.textContent = `${filtered.length} modèle${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''} (sur ${models.length})`;
+      uniqueLabel.textContent = `${totalUniques} Pièces Uniques`;
+
+      grid.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+      emptyBox.classList.add('hidden');
+
+      filtered.forEach((model) => {
+        const card = document.createElement('article');
+        card.className = 'rounded-3xl bg-ivory border border-rosegold/65 overflow-hidden shadow-atelier hover:shadow-atelierHover transition-all duration-300 flex flex-col justify-between group';
+
+        const imgSrc = model.image || '';
+        const badgeHtml = model.isUnique
+          ? `<span class="px-3 py-1 rounded-full bg-burgundy text-ivory text-[10px] font-bold uppercase tracking-[0.16em] shadow-xs">Pièce Unique</span>`
+          : `<span class="px-3 py-1 rounded-full bg-ivory/90 text-espresso border border-rosegold/60 text-[10px] font-semibold uppercase tracking-[0.14em]">Édition Atelier</span>`;
+
+        card.innerHTML = `
+          <div>
+            <!-- Clean Garment Image Frame -->
+            <div class="relative aspect-[4/5] bg-linen overflow-hidden cursor-pointer" onclick="openDetailModal('${escapeHtml(model.id)}')">
+              <img
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(model.name)}"
+                onerror="handleImageError(this, '${escapeHtml(model.name)}')"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              >
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                ${badgeHtml}
+              </div>
+            </div>
+
+            <!-- Model Details -->
+            <div class="p-4 sm:p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] uppercase tracking-[0.14em] text-inkMuted font-medium truncate">
+                  ${escapeHtml(model.category)}
+                </span>
+                <span class="font-editorial text-base sm:text-lg font-semibold text-burgundy shrink-0">
+                  ${escapeHtml(model.price)}
+                </span>
+              </div>
+
+              <h3
+                onclick="openDetailModal('${escapeHtml(model.id)}')"
+                class="font-editorial text-lg font-semibold text-espresso leading-snug cursor-pointer hover:text-burgundy transition-colors"
+              >
+                ${escapeHtml(model.name)}
+              </h3>
+
+              <p class="text-xs text-inkMuted line-clamp-2">
+                ${escapeHtml(model.fabric || 'Finitions beldi ton sur ton • Maroc & Paris')}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer Actions -->
+          <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 flex items-center gap-2">
+            <button
+              type="button"
+              onclick="openDetailModal('${escapeHtml(model.id)}')"
+              class="flex-1 rounded-full bg-linen hover:bg-blush/65 border border-rosegold/80 text-espresso px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Voir détails
+            </button>
+            <a
+              href="${buildModelWhatsAppUrl(model)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-full bg-burgundy hover:bg-burgundyDeep text-ivory px-3.5 py-2 text-xs font-semibold transition-colors shrink-0"
+            >
+              WhatsApp
+            </a>
+            ${
+              isAdminLoggedIn
+                ? `<button
+                    type="button"
+                    onclick="openModelEditor('${escapeHtml(model.id)}')"
+                    class="rounded-full bg-espresso hover:bg-burgundy text-ivory px-3 py-2 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                  >
+                    Éditer
+                  </button>`
+                : ''
+            }
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * Detail Modal Logic
+     */
+    function openDetailModal(modelId) {
+      const model = models.find((m) => m.id === modelId);
+      if (!model) return;
+
+      const modal = document.getElementById('modelDetailModal');
+      const imgEl = document.getElementById('detailImg');
+      imgEl.dataset.fallbackApplied = '';
+      imgEl.src = model.image || '';
+      imgEl.alt = model.name;
+      imgEl.onerror = () => handleImageError(imgEl, model.name);
+
+      document.getElementById('detailUniqueBadge').classList.toggle('hidden', !model.isUnique);
+      document.getElementById('detailCategory').textContent = model.category;
+      document.getElementById('detailName').textContent = model.name;
+      document.getElementById('detailPrice').textContent = model.price;
+      document.getElementById('detailDescription').textContent = model.description || 'Création beldi confectionnée au Maroc et présentée à Paris.';
+      document.getElementById('detailFabric').textContent = model.fabric || 'Finitions ton sur ton';
+      document.getElementById('detailWhatsAppLink').href = buildModelWhatsAppUrl(model);
+
+      const editBtn = document.getElementById('detailEditBtn');
+      editBtn.onclick = () => {
+        closeDetailModal();
+        openAdminOrEdit(model.id);
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('modelDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Admin Session & Layer 3 UI Management
+     */
+    function handleAdminNavClick() {
+      if (isAdminLoggedIn) {
+        document.getElementById('couche-3').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        document.getElementById('couche-3').scrollIntoView({ behavior: 'smooth' });
+        setTimeout(() => {
+          const inp = document.getElementById('adminCodeInput');
+          if (inp) inp.focus();
+        }, 350);
+      }
+    }
+
+    function openAdminOrAddModel() {
+      if (isAdminLoggedIn) {
+        openModelEditor(null);
+      } else {
+        document.getElementById('couche-3').scrollIntoView({ behavior: 'smooth' });
+        showToast('Connectez-vous à votre compte Admin en Couche 3 pour ajouter un modèle.');
+      }
+    }
+
+    function openAdminOrEdit(modelId) {
+      if (isAdminLoggedIn) {
+        openModelEditor(modelId);
+      } else {
+        document.getElementById('couche-3').scrollIntoView({ behavior: 'smooth' });
+        showToast('Entrez le code Admin en Couche 3 pour modifier ce modèle.');
+      }
+    }
+
+    function fillDemoAdminCode() {
+      document.getElementById('adminCodeInput').value = getAdminPin();
+      document.getElementById('adminLoginError').classList.add('hidden');
+    }
+
+    function handleAdminLogin(event) {
+      event.preventDefault();
+      const entered = (document.getElementById('adminCodeInput').value || '').trim();
+      const errEl = document.getElementById('adminLoginError');
+
+      if (entered === getAdminPin()) {
+        isAdminLoggedIn = true;
+        localStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+        errEl.classList.add('hidden');
+        document.getElementById('adminCodeInput').value = '';
+        syncAdminUI();
+        showToast('Bienvenue dans votre session Admin Caftany_paris.');
+      } else {
+        errEl.textContent = 'Code incorrect. Utilisez le code affiché ci-dessus (CAFTANY2026) ou votre code personnalisé.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      localStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'false');
+      syncAdminUI();
+      showToast('Session Admin fermée.');
+    }
+
+    function syncAdminUI() {
+      const dot = document.getElementById('adminStatusDot');
+      const statusText = document.getElementById('adminStatusText');
+      const navBtn = document.getElementById('navAdminBtn');
+      const loginBox = document.getElementById('adminLoginBox');
+      const dashboard = document.getElementById('adminDashboard');
+      const sessionActions = document.getElementById('adminSessionActions');
+
+      if (isAdminLoggedIn) {
+        dot.className = 'w-2 h-2 rounded-full bg-oliveBeldi';
+        statusText.textContent = 'Admin Connecté';
+        navBtn.textContent = 'Espace Admin';
+        loginBox.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        sessionActions.innerHTML = `
+          <span class="text-xs px-3 py-1.5 rounded-full bg-ivory border border-rosegold/70 text-espresso font-medium">
+            Code actif : <strong class="font-mono text-burgundy">${escapeHtml(getAdminPin())}</strong>
+          </span>
+        `;
+        document.getElementById('studioWaInput').value = getStudioWhatsApp();
+        renderAdminTable();
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rosegold';
+        statusText.textContent = 'Mode Visiteur';
+        navBtn.textContent = 'Compte Admin';
+        loginBox.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        sessionActions.innerHTML = `
+          <button
+            type="button"
+            onclick="fillDemoAdminCode(); document.getElementById('adminCodeInput').focus();"
+            class="rounded-full bg-ivory hover:bg-blush/60 border border-rosegold text-espresso px-4 py-2 text-xs font-semibold transition-colors cursor-pointer"
+          >
+            Voir / Remplir le code Admin
+          </button>
+        `;
+      }
+
+      renderCollection();
+    }
+
+    /**
+     * Renders the live admin management table where prices can be edited inline
+     * and models can be edited or deleted immediately.
+     */
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminModelsTableBody');
+      const totalBadge = document.getElementById('adminTotalBadge');
+      totalBadge.textContent = `${models.length} modèle${models.length > 1 ? 's' : ''} enregistré${models.length > 1 ? 's' : ''}`;
+      tbody.innerHTML = '';
+
+      models.forEach((model) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-linen/60 transition-colors';
+
+        tr.innerHTML = `
+          <td class="py-3 pr-3">
+            <div class="flex items-center gap-3">
+              <img
+                src="${escapeHtml(model.image || '')}"
+                alt="${escapeHtml(model.name)}"
+                onerror="handleImageError(this, 'Caftany')"
+                class="w-11 h-14 rounded-lg object-cover bg-linen border border-rosegold/50 shrink-0"
+              >
+              <div class="min-w-0">
+                <p class="font-semibold text-espresso truncate max-w-[220px]">${escapeHtml(model.name)}</p>
+                <p class="text-xs text-inkMuted truncate max-w-[220px]">${escapeHtml(model.category || '')} • ${model.uniquePiece ? 'Pièce Unique' : 'Édition'}</p>
+            </div>
+          </div>
+        </td>
+        <td class="py-3 px-3 text-sm font-medium text-espresso whitespace-nowrap">
+          ${escapeHtml(String(model.price ?? ''))}
+        </td>
+        <td class="py-3 pl-3 text-right whitespace-nowrap">
+          <div class="inline-flex items-center gap-2">
+            <button
+              type="button"
+              data-action="edit"
+              data-id="${escapeHtml(String(model.id))}"
+              class="px-3 py-1.5 text-xs rounded-lg border border-rosegold/50 text-espresso hover:bg-linen transition-colors"
+            >
+              Modifier
+            </button>
+            <button
+              type="button"
+              data-action="delete"
+              data-id="${escapeHtml(String(model.id))}"
+              class="px-3 py-1.5 text-xs rounded-lg border border-red-300 text-red-700 hover:bg-red-50 transition-colors"
+            >
+              Supprimer
+            </button>
+          </div>
+        </td>
+      `;
+
+      tbody.appendChild(tr);
+    });
+  }
