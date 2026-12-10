@@ -1,1 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5efe5">
+<title>O & N PARIS — L'élégance marocaine</title>
+<style>
+:root{--ivory:#f7f2e9;--cream:#eee5d7;--sand:#d8c5aa;--ink:#29231f;--muted:#766b60;--gold:#9b7848;--wine:#6b2638;--line:#dfd4c5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+a{color:inherit;text-decoration:none;cursor:pointer}
+.topline{height:5px;background:var(--wine)}
+header{position:sticky;top:0;z-index:10;background:#f7f2e9ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1240px;margin:auto;padding:18px 26px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{text-align:center;letter-spacing:4px;font:24px Georgia,serif}
+.brand small{display:block;font:9px Arial;letter-spacing:3px;margin-top:6px;color:var(--gold)}
+.navlinks{display:flex;gap:24px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.navright{display:flex;align-items:center;gap:12px}
+.lang{background:transparent;border:1px solid var(--line);padding:8px;color:var(--ink)}
+.ig{background:var(--wine);color:white;padding:12px 17px;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;border:0}
+.hero{max-width:1240px;margin:auto;padding:46px 26px 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.hero-copy{padding:35px 3vw}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400}
+.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.03;margin:20px 0}
+.hero p{color:var(--muted);line-height:1.9;max-width:420px;font-size:14px}
+.cta{display:inline-block;margin-top:18px;background:var(--wine);color:white;padding:16px 24px;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.hero-image{height:min(650px,70vw);min-height:430px;position:relative;background:linear-gradient(145deg,#c9b49a,#eee3d2 55%,#a78e72);overflow:hidden}
+.hero-image:before{content:"";position:absolute;inset:7%;border:1px solid #fff9}
+.arch{position:absolute;left:17%;right:17%;top:9%;bottom:0;border:1px solid #f8f1e6aa;border-bottom:0;border-radius:50% 50% 0 0}
+.hero-image:after{content:"O & N";position:absolute;bottom:35px;left:0;right:0;text-align:center;color:#fff;font:38px Georgia;letter-spacing:9px}
+.hero-note{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;color:#fff}
+.hero-note span{display:block;font:italic 22px Georgia}
+.hero-note strong{font-size:10px;letter-spacing:3px;font-weight:400}
+.marquee{border-block:1px solid var(--line);padding:17px;text-align:center;color:var(--gold);font:italic 16px Georgia;letter-spacing:2px}
+.section{max-width:1240px;margin:auto;padding:78px 26px}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head h2{font-size:42px;margin:12px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.filters{display:flex;justify-content:center;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:transparent;padding:10px 17px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.filter.active{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product-photo{position:relative;aspect-ratio:3/4;background:var(--cream);overflow:hidden}
+.product-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.placeholder{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#a18e79;background:linear-gradient(145deg,#eee4d6,#d9c8b2);text-align:center;padding:15px}
+.placeholder b{font:28px Georgia;letter-spacing:4px}
+.placeholder span{font-size:9px;letter-spacing:2px;margin-top:12px}
+.unique{position:absolute;top:12px;left:12px;background:var(--wine);color:white;padding:8px 10px;font-size:8px;letter-spacing:1.5px}
+.sold{position:absolute;bottom:12px;right:12px;background:#29231fdd;color:white;padding:8px 10px;font-size:8px}
+.product-info{padding:13px 2px}
+.product-info h3{font-size:20px;margin:0 0 7px}
+.product-info p{color:var(--muted);font-size:11px;line-height:1.6;margin:0 0 10px}
+.price{font-size:13px;letter-spacing:1px}
+.order{display:inline-block;margin-top:12px;border-bottom:1px solid var(--gold);padding-bottom:5px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase}
+.story{background:#eee5d8}
+.story-inner{max-width:900px;margin:auto;text-align:center;padding:75px 26px}
+.story h2{font-size:42px;margin:14px 0}
+.story p{color:#6f6257;line-height:2;font-size:14px;max-width:680px;margin:20px auto}
+.footer{background:#29231f;color:#f7f2e9;padding:55px 25px;text-align:center}
+.footer .brand{font-size:25px}
+.footer p{font:italic 15px Georgia;color:#d8c5aa}
+.footer a{display:inline-block;margin-top:15px;border:1px solid #8f7960;padding:13px 20px;font-size:10px;letter-spacing:2px}
+.admin-launch{position:fixed;right:16px;bottom:16px;z-index:20;background:#29231f;color:#fff;border:0;border-radius:50px;padding:12px 17px;font-size:10px;letter-spacing:1px;box-shadow:0 5px 20px #0002}
+.modal{display:none;position:fixed;inset:0;z-index:30;background:#18141199;overflow:auto;padding:20px}
+.modal.open{display:block}
+.panel{max-width:900px;margin:3vh auto;background:var(--ivory);padding:25px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.panel h2{margin:0;font-size:29px}
+.close{border:0;background:transparent;font-size:26px}
+.admin-login{max-width:420px;margin:40px auto}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.field label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fffdf9;padding:12px;color:var(--ink)}
+.field textarea{min-height:75px}
+.admin-btn{background:var(--wine);color:#fff;border:0;padding:12px 17px;font-size:10px;letter-spacing:1px;text-transform:uppercase}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.admin-list{display:grid;gap:9px;margin-top:20px}
+.admin-row{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);padding:9px;background:#fffaf4}
+.admin-row img,.mini-placeholder{width:58px;height:68px;object-fit:cover;background:var(--cream)}
+.admin-row strong{font:17px Georgia}
+.admin-row small{display:block;color:var(--muted);margin-top:5px}
+.admin-row button{border:1px solid var(--line);background:transparent;padding:8px;font-size:10px}
+.note{font-size:11px;color:var(--muted);line-height:1.6}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.hidden{display:none!important}
+@media(max-width:850px){
+.nav{padding:14px 16px}.navlinks{display:none}
+.hero{grid-template-columns:1fr;padding:25px 16px 45px;gap:20px}
+.hero-copy{padding:28px 8px}.hero-image{min-height:390px;height:110vw;max-height:560px}
+.grid{grid-template-columns:repeat(2,1fr);gap:16px}
+.section{padding:58px 16px}.section-head h2,.story h2{font-size:34px}
+.brand{font-size:20px}.formgrid{grid-template-columns:1fr}
+.admin-row{grid-template-columns:48px 1fr auto}
+.admin-row img,.mini-placeholder{width:48px;height:60px}
+}
+@media(max-width:390px){.grid{gap:10px}.product-info h3{font-size:17px}.ig{padding:10px;font-size:9px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+<nav class="nav">
+<div class="navlinks">
+<a href="#collection" data-i="collection">Collection</a>
+<a href="#histoire" data-i="story">Notre histoire</a>
+</div>
+<a class="brand" href="#">O & N PARIS<small>DEUX SŒURS · UNE PASSION</small></a>
+<div class="navright">
+<select class="lang" id="language">
+<option value="fr">FR</option>
+<option value="ar">عربي</option>
+<option value="en">EN</option>
+</select>
+<a class="ig" href="https://www.instagram.com/caftany_paris/" target="_blank">Instagram ↗️</a>
+</div>
+</nav>
+</header>
 
+<main>
+<section class="hero">
+<div class="hero-copy">
+<div class="eyebrow" data-i="eyebrow">L'élégance marocaine à Paris</div>
+<h1 data-i="heroTitle">L’héritage marocain,<br>l’allure parisienne.</h1>
+<p data-i="heroText">Des ensembles inspirés de notre patrimoine, imaginés avec une touche contemporaine. Chaque création est pensée comme une pièce à part.</p>
+<a class="cta" href="#collection" data-i="discover">Découvrir la collection</a>
+</div>
+<div class="hero-image">
+<div class="arch"></div>
+<div class="hero-note">
+<span>Tradition & modernité</span>
+<strong>O & N PARIS</strong>
+</div>
+</div>
+</section>
+
+<div class="marquee">DEUX SŒURS, UNE PASSION — L'ÉLÉGANCE MAROCAINE</div>
+
+<section class="section" id="collection">
+<div class="section-head">
+<div class="eyebrow" data-i="selection">Sélection exclusive</div>
+<h2 data-i="collectionTitle">La collection</h2>
+<p data-i="collectionSub">Des pièces uniques, créées pour se distinguer.</p>
+</div>
+<div class="filters">
+<button class="filter active" data-filter="all" data-i="all">Tout voir</button>
+<button class="filter" data-filter="available" data-i="available">Disponible</button>
+<button class="filter" data-filter="sold" data-i="sold">Épuisé</button>
+</div>
+<div class="grid" id="productGrid"></div>
+</section>
+
+<section class="story" id="histoire">
+<div class="story-inner">
+<div class="eyebrow" data-i="ourStory">Notre histoire</div>
+<h2>Deux sœurs, une passion.</h2>
+<p data-i="storyText">O & N PARIS est née d'un amour partagé pour l'élégance marocaine. Nous célébrons la richesse de notre héritage à travers des ensembles au caractère unique, entre savoir-faire inspiré de nos traditions et sensibilité parisienne.</p>
+<div class="eyebrow">L'ÉLÉGANCE MAROCAINE</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<div class="brand">O & N PARIS</div>
+<p>Deux sœurs, une passion · L'élégance marocaine</p>
+<a href="https://www.instagram.com/caftany_paris/" target="_blank">SUIVEZ-NOUS SUR INSTAGRAM ↗️</a>
+</footer>
+
+<button class="admin-launch" id="adminOpen">ADMIN</button>
+
+<div class="modal" id="adminModal">
+<div class="panel">
+<div class="panel-head">
+<h2>Espace administration</h2>
+<button class="close" id="adminClose">×</button>
+</div>
+
+<div id="loginView" class="admin-login">
+<p class="note">Connectez-vous pour gérer les modèles, les prix, les photos et la disponibilité.</p>
+<div class="field">
+<label>Mot de passe administrateur</label>
+<input id="adminPassword" type="password" placeholder="Mot de passe">
+</div>
+<button class="admin-btn" id="loginBtn">Se connecter</button>
+<p class="note" id="loginError"></p>
+<p class="note">Mot de passe initial : <b>ONParis2026!</b> — changez-le après la première connexion dans les réglages.</p>
+</div>
+
+<div id="dashboard" class="hidden">
+<div class="admin-actions">
+<button class="admin-btn" id="addProduct">+ Ajouter un modèle</button>
+<button class="admin-btn" id="changePass">Changer le mot de passe</button>
+<button class="admin-btn" id="logout">Déconnexion</button>
+</div>
+<p class="note">Les changements sont enregistrés dans ce navigateur uniquement. Pour une administration en ligne sécurisée depuis plusieurs appareils, il faudra connecter une base de données.</p>
+
+<div id="editor" class="hidden">
+<h3 id="editorTitle">Nouveau modèle</h3>
+<div class="formgrid">
+<div class="field"><label>Nom du modèle</label><input id="pName" placeholder="Ex. Ensemble Safia"></div>
+<div class="field"><label>Prix (€)</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="89"></div>
+<div class="field">
+<label>Disponibilité</label>
+<select id="pStatus">
+<option value="available">Disponible</option>
+<option value="sold">Épuisé</option>
+</select>
+</div>
+<div class="field"><label>Catégorie / couleur</label><input id="pColor" placeholder="Beige, bleu..."></div>
+</div>
+<div class="field"><label>Description</label><textarea id="pDesc" placeholder="Décrivez le modèle..."></textarea></div>
+<div class="field"><label>Photo (choisir une image)</label><input id="pImage" type="file" accept="image/*"><input id="pImageUrl" placeholder="Ou coller le lien d'une image"></div>
+<div class="admin-actions">
+<button class="admin-btn" id="saveProduct">Enregistrer</button>
+<button class="filter" id="cancelEdit">Annuler</button>
+</div>
+</div>
+<div id="adminList" class="admin-list"></div>
+</div>
+</div>
+</div>
+
+<script>
+const IG='https://www.instagram.com/caftany_paris/';
+const translations={
+fr:{collection:'Collection',story:'Notre histoire',eyebrow:"L'élégance marocaine à Paris",heroTitle:'L’héritage marocain,<br>l’allure parisienne.',heroText:'Des ensembles inspirés de notre patrimoine, imaginés avec une touche contemporaine. Chaque création est pensée comme une pièce à part.',discover:'Découvrir la collection',selection:'Sélection exclusive',collectionTitle:'La collection',collectionSub:'Des pièces uniques, créées pour se distinguer.',all:'Tout voir',available:'Disponible',sold:'Épuisé',ourStory:'Notre histoire',storyText:"O & N PARIS est née d'un amour partagé pour l'élégance marocaine. Nous célébrons la richesse de notre héritage à travers des ensembles au caractère unique, entre savoir-faire inspiré de nos traditions et sensibilité parisienne.",order:'Commander sur Instagram',unique:'PIÈCE UNIQUE',noPhoto:'VOTRE PHOTO ICI',empty:'Les nouveaux modèles arrivent bientôt.',price:'Prix sur demande'},
+en:{collection:'Collection',story:'Our story',eyebrow:'Moroccan elegance in Paris',heroTitle:'Moroccan heritage,<br>Parisian allure.',heroText:'Outfits inspired by our heritage, imagined with a contemporary touch. Each creation is designed to stand apart.',discover:'Discover the collection',selection:'Exclusive selection',collectionTitle:'The collection',collectionSub:'Unique pieces, created to stand out.',all:'View all',available:'Available',sold:'Sold out',ourStory:'Our story',storyText:'O & N PARIS was born from a shared love of Moroccan elegance. We celebrate our heritage through distinctive ensembles, blending traditional inspiration with a Parisian sensibility.',order:'Order on Instagram',unique:'UNIQUE PIECE',noPhoto:'YOUR PHOTO HERE',empty:'New designs coming soon.',price:'Price on request'},
+ar:{collection:'المجموعة',story:'قصتنا',eyebrow:'أناقة مغربية في باريس',heroTitle:'أصالة مغربية،<br>بأناقة باريسية.',heroText:'أطقم مستوحاة من تراثنا بلمسة عصرية. كل تصميم يحمل طابعه الخاص.',discover:'اكتشفي المجموعة',selection:'اختيار حصري',collectionTitle:'المجموعة',collectionSub:'قطع فريدة صممت لتتميّز.',all:'عرض الكل',available:'متوفر',sold:'نفد',ourStory:'قصتنا',storyText:'ولدت O & N PARIS من حب مشترك للأناقة المغربية. نحتفي بتراثنا من خلال أطقم مميزة تجمع بين روح التقاليد والذوق الباريسي.',order:'اطلبي عبر إنستغرام',unique:'قطعة فريدة',noPhoto:'صورتك هنا',empty:'موديلات جديدة قريباً.',price:'السعر عند الطلب'}
+};
+
+let products=JSON.parse(localStorage.getItem('onparis_products')||'null');
+if(!products){
+products=Array.from({length:20},(_,i)=>({
+id:i+1,name:`Modèle ${String(i+1).padStart(2,'0')}`,
+price:'',color:'',
+desc:'Ajoutez les détails de ce modèle depuis votre espace admin.',
+status:'available',image:''
+}));
+save();
+}
+function save(){localStorage.setItem('onparis_products',JSON.stringify(products))}
+let lang='fr',filter='all',editId=null;
+const $=id=>document.getElementById(id);
+function t(k){return translations[lang][k]||translations.fr[k]||k}
+
+function render(){
+document.querySelectorAll('[data-i]').forEach(el=>{
+el.innerHTML=t(el.dataset.i);
+});
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+$('productGrid').innerHTML='';
+const list=products.filter(p=>filter==='all'||p.status===filter);
+if(!list.length){
+$('productGrid').innerHTML=`<p class="note">${t('empty')}</p>`;
+return;
+}
+list.forEach(p=>{
+const card=document.createElement('article');
+card.className='product';
+const photo=document.createElement('div');
+photo.className='product-photo';
+if(p.image){
+const img=document.createElement('img');
+img.src=p.image;img.alt=p.name;photo.appendChild(img);
+}else{
+const ph=document.createElement('div');
+ph.className='placeholder';
+ph.innerHTML=`<b>O & N</b><span>${t('noPhoto')}</span>`;
+photo.appendChild(ph);
+}
+const unique=document.createElement('span');
+unique.className='unique';unique.textContent=t('unique');photo.appendChild(unique);
+if(p.status==='sold'){
+const sold=document.createElement('span');
+sold.className='sold';sold.textContent=t('sold');photo.appendChild(sold);
+}
+const info=document.createElement('div');info.className='product-info';
+const name=document.createElement('h3');name.textContent=p.name||'O & N PARIS';
+const desc=document.createElement('p');desc.textContent=[p.color,p.desc].filter(Boolean).join(' · ');
+const price=document.createElement('div');price.className='price';price.textContent=p.price?`${p.price} €`:t('price');
+const order=document.createElement('a');order.className='order';order.href=IG;order.target='_blank';order.textContent=t('order');
+info.append(name,desc,price,order);card.append(photo,info);$('productGrid').appendChild(card);
+});
+}
+
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
+if(!b.dataset.filter)return;
+filter=b.dataset.filter;
+document.querySelectorAll('.filter[data-filter]').forEach(x=>x.classList.toggle('active',x===b));
+render();
+}));
+$('language').addEventListener('change',e=>{lang=e.target.value;render()});
+$('adminOpen').onclick=()=>$('adminModal').classList.add('open');
+$('adminClose').onclick=()=>$('adminModal').classList.remove('open');
+$('adminModal').addEventListener('click',e=>{
+if(e.target===$('adminModal'))$('adminModal').classList.remove('open');
+});
+
+function getPass(){return localStorage.getItem('onparis_admin_pass')||'ONParis2026!'}
+$('loginBtn').onclick=()=>{
+if($('adminPassword').value===getPass()){
+$('loginView').classList.add('hidden');
+$('dashboard').classList.remove('hidden');
+renderAdmin();
+}else $('loginError').textContent='Mot de passe incorrect.';
+};
+$('adminPassword').addEventListener('keydown',e=>{
+if(e.key==='Enter')$('loginBtn').click();
+});
+$('logout').onclick=()=>{
+$('dashboard').classList.add('hidden');
+$('loginView').classList.remove('hidden');
+$('adminPassword').value='';
+};
+$('changePass').onclick=()=>{
+const p=prompt('Nouveau mot de passe (8 caractères minimum)');
+if(p&&p.length>=8){
+localStorage.setItem('onparis_admin_pass',p);
+alert('Mot de passe modifié sur ce navigateur.');
+}else if(p)alert('Choisissez au moins 8 caractères.');
+};
+
+function renderAdmin(){
+$('adminList').innerHTML='';
+products.forEach(p=>{
+const row=document.createElement('div');row.className='admin-row';
+if(p.image){
+const img=document.createElement('img');img.src=p.image;row.appendChild(img);
+}else{
+const ph=document.createElement('div');ph.className='mini-placeholder';row.appendChild(ph);
+}
+const info=document.createElement('div');
+const strong=document.createElement('strong');strong.textContent=p.name;
+const small=document.createElement('small');
+small.textContent=(p.price?p.price+' €':'Prix à définir')+' · '+(p.status==='sold'?'Épuisé':'Disponible');
+info.append(strong,small);row.append(info);
+const actions=document.createElement('div');
+const edit=document.createElement('button');edit.textContent='Modifier';edit.onclick=()=>openEditor(p.id);
+const del=document.createElement('button');del.textContent='Supprimer';
+del.onclick=()=>{
+if(confirm('Supprimer ce modèle ?')){
+products=products.filter(x=>x.id!==p.id);save();renderAdmin();render();
+}
+};
+actions.append(edit,del);row.append(actions);$('adminList').append(row);
+});
+}
+
+function openEditor(id=null){
+editId=id;
+const p=products.find(x=>x.id===id);
+$('editor').classList.remove('hidden');
+$('editorTitle').textContent=p?'Modifier le modèle':'Ajouter un modèle';
+$('pName').value=p?.name||'';
+$('pPrice').value=p?.price||'';
+$('pStatus').value=p?.status||'available';
+$('pColor').value=p?.color||'';
+$('pDesc').value=p?.desc||'';
+$('pImage').value='';
+$('pImageUrl').value=p?.image?.startsWith('http')?p.image:'';
+$('pImage').dataset.current=p?.image||'';
+$('editor').scrollIntoView({behavior:'smooth'});
+}
+$('addProduct').onclick=()=>openEditor();
+$('cancelEdit').onclick=()=>$('editor').classList.add('hidden');
+
+$('saveProduct').onclick=()=>{
+const name=$('pName').value.trim();
+if(!name){alert('Ajoutez un nom de modèle.');return}
+const file=$('pImage').files[0];
+const url=$('pImageUrl').value.trim();
+const finish=image=>{
+const item={
+id:editId||Date.now(),name,
+price:$('pPrice').value.trim(),
+status:$('pStatus').value,
+color:$('pColor').value.trim(),
+desc:$('pDesc').value.trim(),
+image:image||''
+};
+if(editId)products=products.map(x=>x.id===editId?item:x);
+else products.push(item);
+save();$('editor').classList.add('hidden');renderAdmin();render();
+};
+if(file){
+const reader=new FileReader();
+reader.onload=()=>finish(reader.result);
+reader.readAsDataURL(file);
+}else finish(url||$('pImage').dataset.current||'');
+};
+render();
+</script>
+</body>
+</html>
