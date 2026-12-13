@@ -1,10 +1,27 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>O &amp; N PARIS — Deux Sœurs | L’Héritage Marocain à Paris</title>
   <meta name="description" content="O & N PARIS — Deux Sœurs : 20 pièces uniques en taille standard dessinées à Paris et confectionnées au Maroc. Vente et livraison en France uniquement." />
+
+  <script>
+    // Set manual scroll restoration and strip any anchor hash before styles or body parse
+    (function () {
+      try {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      } catch (e) {
+        window.scrollTo(0, 0);
+      }
+    })();
+  </script>
 
   <!-- Aperçu de lien sobre sans vignette fichier -->
   <meta property="og:type" content="website" />
@@ -51,6 +68,14 @@
   </script>
 
   <style>
+    html {
+      scroll-behavior: auto;
+    }
+
+    html.allow-smooth-scroll {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: #FAF7F2;
       color: #1E1C1A;
@@ -1303,6 +1328,7 @@
       filterProducts(category);
       const section = document.getElementById('collection');
       if (section) {
+        document.documentElement.classList.add('allow-smooth-scroll');
         section.scrollIntoView({ behavior: 'smooth' });
       }
     }
@@ -1680,28 +1706,102 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderProducts();
       renderCart();
+      // Ensure drawers, modals, and search inputs never autofocus or open on load
+      toggleCart(false);
+      closeProductModal();
+      closeOrderModal();
+      document.getElementById('search-bar')?.classList.add('hidden');
+      document.getElementById('mobile-menu')?.classList.add('hidden');
+      document.activeElement?.blur?.();
     });
 
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
+    (function installTopScrollGuard() {
+      let userInteracted = false;
+      let guardTimer = null;
 
-    function forceTopOnLoad() {
-      if (window.location.hash) {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
+      function clearHashIfPresent() {
+        if (window.location.hash) {
+          try {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          } catch (e) {
+            // Ignore history restrictions
+          }
+        }
       }
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
 
-    window.addEventListener('pageshow', () => {
-      forceTopOnLoad();
-      setTimeout(forceTopOnLoad, 50);
-      setTimeout(forceTopOnLoad, 250);
-    });
+      function snapToTop() {
+        if (userInteracted) return;
+        clearHashIfPresent();
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }
 
-    window.addEventListener('load', forceTopOnLoad);
+      function markUserInteraction() {
+        userInteracted = true;
+        if (guardTimer) {
+          clearInterval(guardTimer);
+          guardTimer = null;
+        }
+      }
+
+      ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'].forEach((evt) => {
+        window.addEventListener(evt, markUserInteraction, { passive: true, once: false });
+      });
+
+      function startGuardWindow() {
+        userInteracted = false;
+        document.documentElement.classList.remove('allow-smooth-scroll');
+        snapToTop();
+        requestAnimationFrame(snapToTop);
+        setTimeout(snapToTop, 60);
+        setTimeout(snapToTop, 200);
+        setTimeout(snapToTop, 450);
+
+        if (guardTimer) clearInterval(guardTimer);
+        const startedAt = Date.now();
+        guardTimer = setInterval(() => {
+          if (userInteracted || Date.now() - startedAt > 800) {
+            clearInterval(guardTimer);
+            guardTimer = null;
+            return;
+          }
+          if (window.scrollY > 0 || document.documentElement.scrollTop > 0 || document.body.scrollTop > 0) {
+            snapToTop();
+          }
+        }, 40);
+      }
+
+      // Enable smooth scrolling only for explicit anchor navigation after initial paint
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        event.preventDefault();
+        userInteracted = true;
+        document.documentElement.classList.add('allow-smooth-scroll');
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      window.addEventListener('hashchange', () => {
+        if (!userInteracted) {
+          startGuardWindow();
+        }
+      });
+
+      window.addEventListener('pageshow', (event) => {
+        startGuardWindow();
+        if (event.persisted) {
+          renderCart();
+        }
+      });
+
+      window.addEventListener('load', startGuardWindow);
+      startGuardWindow();
+    })();
   </script>
 </body>
 </html>
