@@ -6,7 +6,7 @@
   <title>O &amp; N PARIS — Deux Sœurs | L’Héritage Marocain à Paris</title>
   <meta name="description" content="O & N PARIS — Deux Sœurs : 20 pièces uniques en taille standard dessinées à Paris et confectionnées au Maroc. Vente et livraison en France uniquement." />
 
-  <!-- Aperçu de lien sobre sans vignette .jpg -->
+  <!-- Aperçu de lien sobre sans vignette fichier -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="O & N PARIS — Deux Sœurs" />
   <meta property="og:title" content="O & N PARIS — Deux Sœurs | L’Héritage Marocain à Paris" />
@@ -111,7 +111,7 @@
 </head>
 <body class="antialiased selection:bg-ochre/20 selection:text-charcoal">
 
-  <!-- 1. Editorial Top Announcement Bar (Inspired by Baby Couture) -->
+  <!-- 1. Editorial Top Announcement Bar -->
   <div class="bg-charcoal text-cream text-[11px] sm:text-xs tracking-[0.22em] uppercase py-2.5 px-4 text-center border-b border-ochre/30">
     Édition Capsule Numérotée &bull; 20 Pièces Uniques &bull; Confection au Maroc &bull; Livraison en France uniquement
   </div>
@@ -130,7 +130,7 @@
       <!-- Centered Brand Emblem & Wordmark -->
       <a href="#" class="flex items-center gap-3 sm:gap-3.5 group focus:outline-none">
         <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-full overflow-hidden border border-ochre/45 bg-cream flex items-center justify-center transition-transform duration-500 group-hover:scale-105">
-          <img src="logo.jpg" alt="O & N PARIS" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+          <img src="logo.jpg" alt="O & N PARIS" class="w-full h-full object-cover" onerror="handleImageFallback(this)" />
           <svg viewBox="0 0 120 120" class="hidden w-full h-full p-1" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblème O & N Paris">
             <circle cx="60" cy="60" r="57" stroke="#1E1C1A" stroke-width="1.2"/>
             <circle cx="60" cy="60" r="52" stroke="#B89352" stroke-width="1"/>
@@ -221,7 +221,7 @@
         </h1>
 
         <p class="text-muted text-base sm:text-lg max-w-xl leading-relaxed font-light">
-          L’artisanat traditionnel revisité au cœur de la modernité. Découvrez nos <strong class="text-charcoal font-medium">20 pièces uniques</strong> en <strong class="text-charcoal font-medium">taille standard</strong> dessinées à Paris et confectionnées au Maroc : sfifa fine, brocart lumineux et velours profond. Vente et livraison en France uniquement.
+          L’artisanat traditionnel revisité au cœur de la modernité. Découvrez nos <strong class="text-charcoal font-medium">20 pièces uniques</strong> en <strong class="text-charcoal font-medium">taille standard</strong> dessinées à Paris et façonnées avec soin au Maroc : sfifa fine, brocart lumineux et velours profond. Vente et livraison en France uniquement.
         </p>
 
         <div class="flex flex-wrap items-center gap-4 pt-1">
@@ -257,7 +257,7 @@
       <div class="lg:col-span-5 flex justify-center">
         <div class="relative w-full max-w-md p-4 sm:p-5 bg-sand/70 border border-ochre/35 rounded-2xl shadow-editorial zellige-bg">
           <div class="relative moroccan-arch overflow-hidden border-2 border-ochre/65 bg-gradient-to-b from-[#EDE3D2] via-[#E4D5BC] to-[#D6C19F] aspect-[4/5] flex flex-col items-center justify-between text-center">
-            <img src="hero.jpg" alt="Collection O & N PARIS" class="absolute inset-0 w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('hero-fallback').classList.remove('hidden');" />
+            <img src="hero.jpg" alt="Collection O & N PARIS" class="absolute inset-0 w-full h-full object-cover" onerror="handleImageFallback(this)" />
 
             <div id="hero-fallback" class="hidden relative z-10 w-full h-full flex flex-col items-center justify-between p-6 sm:p-8">
               <div class="w-14 h-14 opacity-90">
@@ -325,9 +325,12 @@
       <!-- Tile 1: Ensembles -->
       <button onclick="selectCategoryAndScroll('Ensembles')" class="group text-left bg-cream border border-ochre/30 hover:border-ochre rounded-2xl overflow-hidden shadow-card transition-all duration-300 cursor-pointer">
         <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-          <img src="1.jpg" alt="Jabadors & Ensembles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
-          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent"></div>
-          <div class="absolute bottom-4 inset-x-4 text-cream">
+          <img src="1.jpg" alt="Jabadors & Ensembles" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="handleImageFallback(this)" />
+          <div class="hidden w-full h-full zellige-bg items-center justify-center p-4 text-center">
+            <span class="font-serif text-lg text-charcoal">Ensembles</span>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-4 inset-x-4 text-cream pointer-events-none">
             <p class="text-[10px] tracking-[0.22em] uppercase text-ochre">5 Pièces</p>
             <h3 class="font-serif text-xl mt-0.5">Ensembles</h3>
           </div>
@@ -337,9 +340,12 @@
       <!-- Tile 2: Gandouras -->
       <button onclick="selectCategoryAndScroll('Gandouras')" class="group text-left bg-cream border border-ochre/30 hover:border-ochre rounded-2xl overflow-hidden shadow-card transition-all duration-300 cursor-pointer">
         <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-          <img src="8.jpg" alt="Gandouras & 2 Faces" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
-          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent"></div>
-          <div class="absolute bottom-4 inset-x-4 text-cream">
+          <img src="8.jpg" alt="Gandouras & 2 Faces" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="handleImageFallback(this)" />
+          <div class="hidden w-full h-full zellige-bg items-center justify-center p-4 text-center">
+            <span class="font-serif text-lg text-charcoal">Gandouras</span>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-4 inset-x-4 text-cream pointer-events-none">
             <p class="text-[10px] tracking-[0.22em] uppercase text-ochre">6 Pièces</p>
             <h3 class="font-serif text-xl mt-0.5">Gandouras</h3>
           </div>
@@ -349,9 +355,12 @@
       <!-- Tile 3: Kimonos -->
       <button onclick="selectCategoryAndScroll('Kimonos')" class="group text-left bg-cream border border-ochre/30 hover:border-ochre rounded-2xl overflow-hidden shadow-card transition-all duration-300 cursor-pointer">
         <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-          <img src="5.jpg" alt="Kimonos Channel & Brocard" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
-          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent"></div>
-          <div class="absolute bottom-4 inset-x-4 text-cream">
+          <img src="5.jpg" alt="Kimonos Channel & Brocard" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="handleImageFallback(this)" />
+          <div class="hidden w-full h-full zellige-bg items-center justify-center p-4 text-center">
+            <span class="font-serif text-lg text-charcoal">Kimonos</span>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-4 inset-x-4 text-cream pointer-events-none">
             <p class="text-[10px] tracking-[0.22em] uppercase text-ochre">5 Pièces</p>
             <h3 class="font-serif text-xl mt-0.5">Kimonos</h3>
           </div>
@@ -361,9 +370,12 @@
       <!-- Tile 4: Velours -->
       <button onclick="selectCategoryAndScroll('Velours')" class="group text-left bg-cream border border-ochre/30 hover:border-ochre rounded-2xl overflow-hidden shadow-card transition-all duration-300 cursor-pointer">
         <div class="relative aspect-[4/3] overflow-hidden bg-sand">
-          <img src="14.jpg" alt="Ensembles Velours" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.style.display='none'" />
-          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent"></div>
-          <div class="absolute bottom-4 inset-x-4 text-cream">
+          <img src="14.jpg" alt="Ensembles Velours" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="handleImageFallback(this)" />
+          <div class="hidden w-full h-full zellige-bg items-center justify-center p-4 text-center">
+            <span class="font-serif text-lg text-charcoal">Velours</span>
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-charcoal/75 via-charcoal/20 to-transparent pointer-events-none"></div>
+          <div class="absolute bottom-4 inset-x-4 text-cream pointer-events-none">
             <p class="text-[10px] tracking-[0.22em] uppercase text-ochre">4 Pièces</p>
             <h3 class="font-serif text-xl mt-0.5">Velours</h3>
           </div>
@@ -424,8 +436,8 @@
         <!-- Spotlight Card 1: Piece #17 -->
         <div class="bg-cream/5 border border-ochre/35 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-6 items-center">
           <div class="w-full sm:w-44 aspect-[3/4] rounded-xl overflow-hidden bg-sand/10 border border-ochre/30 flex-shrink-0">
-            <img src="17.jpg" alt="Ensemble velours marron" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-            <div class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center">
+            <img src="17.jpg" alt="Ensemble velours marron" class="w-full h-full object-cover" onerror="handleImageFallback(this)" />
+            <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center">
               <p class="font-serif text-sm text-cream">Ensemble velours marron</p>
               <span class="text-[11px] text-ochre uppercase tracking-wider mt-1">Pièce N° 17 &bull; Taille standard</span>
             </div>
@@ -453,8 +465,8 @@
         <!-- Spotlight Card 2: Piece #20 -->
         <div class="bg-cream/5 border border-ochre/35 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row gap-6 items-center">
           <div class="w-full sm:w-44 aspect-[3/4] rounded-xl overflow-hidden bg-sand/10 border border-ochre/30 flex-shrink-0">
-            <img src="20.jpg" alt="Ensemble Channel avec jupe" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
-            <div class="hidden w-full h-full flex flex-col items-center justify-center p-4 text-center">
+            <img src="20.jpg" alt="Ensemble Channel avec jupe" class="w-full h-full object-cover" onerror="handleImageFallback(this)" />
+            <div class="hidden w-full h-full flex-col items-center justify-center p-4 text-center">
               <p class="font-serif text-sm text-cream">Ensemble Channel avec jupe</p>
               <span class="text-[11px] text-ochre uppercase tracking-wider mt-1">Pièce N° 20 &bull; Taille standard</span>
             </div>
@@ -495,10 +507,10 @@
               Entre l’Artisanat Marocain <span class="italic text-ochreDark">&amp;</span> Paris
             </h2>
             <p class="text-muted leading-relaxed text-sm sm:text-base">
-              Née de la complicité de deux sœurs passionnées par l’élégance intemporelle, la maison <strong class="text-charcoal font-medium">O &amp; N PARIS</strong> célèbre le dialogue entre deux rives : la rigueur minimaliste des ateliers parisiens et la richesse de l’artisanat traditionnel marocain.
+              Née de la complicité de deux sœurs passionnées par l’élégance intemporelle, la maison <strong class="text-charcoal font-medium">O &amp; N PARIS</strong> célèbre le dialogue entre deux rives : la rigueur minimaliste des ateliers parisiens et la richesse de l’artisanat marocain.
             </p>
             <p class="text-muted leading-relaxed text-sm sm:text-base">
-              Cette collection capsule réunit <strong class="text-charcoal font-medium">20 pièces physiques uniques</strong> numérotées de N° 01 à N° 20, dessinées à Paris et confectionnées au Maroc en <span class="text-charcoal font-medium">1 seul exemplaire chacune</span> avec une <span class="text-charcoal font-medium">khyata beldi</span> soignée en <span class="text-charcoal font-medium">taille standard</span>. Vente et livraison exclusivement en France (aucune vente ni livraison au Maroc).
+              Cette collection capsule réunit <strong class="text-charcoal font-medium">20 pièces physiques uniques</strong> numérotées de N° 01 à N° 20, dessinées à Paris et façonnées avec soin au Maroc en <span class="text-charcoal font-medium">1 seul exemplaire chacune</span> avec une <span class="text-charcoal font-medium">khyata beldi</span> soignée en <span class="text-charcoal font-medium">taille standard</span>. Vente et livraison exclusivement en France (aucune vente ni livraison au Maroc).
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-4 border-t border-ochre/20">
@@ -565,7 +577,7 @@
           <span class="faq-icon text-ochre text-xl font-sans">+</span>
         </button>
         <div class="faq-panel hidden px-6 pb-5 text-xs sm:text-sm text-muted leading-relaxed border-t border-ochre/15 pt-3">
-          Toutes nos pièces sont confectionnées au <strong>Maroc</strong> selon la <strong>khyata beldi</strong> traditionnelle en <strong>taille standard</strong>. La vente et la livraison sont assurées <strong>exclusivement en France</strong> (aucune vente ni livraison au Maroc pour cette capsule), via Colissimo ou Chronopost suivi sous 48h à 72h ouvrées.
+          Toutes nos pièces sont dessinées à Paris et façonnées avec soin au <strong>Maroc</strong> selon la <strong>khyata beldi</strong> traditionnelle en <strong>taille standard</strong>. La vente et la livraison sont assurées <strong>exclusivement en France</strong> (aucune vente ni livraison au Maroc pour cette capsule), via Colissimo ou Chronopost suivi sous 48h à 72h ouvrées.
         </div>
       </div>
 
@@ -618,7 +630,7 @@
             </div>
           </div>
           <p class="text-xs sm:text-sm text-cream/65 max-w-sm leading-relaxed">
-            Maison de création franco-marocaine : pièces dessinées à Paris et confectionnées au Maroc en taille standard.
+            Maison Franco-Marocaine : pièces dessinées à Paris et façonnées avec soin au Maroc selon l’artisanat marocain en taille standard.
           </p>
         </div>
 
@@ -635,7 +647,7 @@
         <div class="md:col-span-4 space-y-3">
           <h3 class="text-xs tracking-[0.2em] uppercase text-ochre font-semibold">Commandes &amp; Atelier</h3>
           <p class="text-xs sm:text-sm text-cream/75 leading-relaxed">
-            Confection artisanale au <strong class="text-cream">Maroc</strong>, vente en euros (€) et expédition suivie <strong class="text-cream">exclusivement en France</strong>. Réservation directe depuis votre panier en ligne.
+            Confection artisanale au <strong class="text-cream">Maroc</strong> (khyata beldi), vente en euros (€) et expédition suivie <strong class="text-cream">exclusivement en France</strong>. Réservation directe depuis votre panier en ligne.
           </p>
           <p class="text-xs text-ochre">Paris &bull; Atelier O &amp; N &bull; Maroc &bull; France</p>
         </div>
@@ -790,6 +802,47 @@
       ["Omaima.elalaoui", "gmail.com"].join("@"),
       ["Najwa.elalaoui2005", "gmail.com"].join("@")
     ];
+
+    // Image extension fallback chain to handle GitHub/Linux case differences without infinite loops
+    const IMAGE_EXT_FALLBACKS = ['.jpg', '.JPG', '.jpeg', '.JPEG'];
+
+    function showImageFallbackBox(img) {
+      img.style.display = 'none';
+      const next = img.nextElementSibling;
+      if (next && next.classList.contains('hidden')) {
+        next.classList.remove('hidden');
+        if (next.tagName === 'DIV') {
+          next.classList.add('flex');
+        }
+      }
+    }
+
+    function handleImageFallback(img) {
+      try {
+        const rawSrc = img.getAttribute('src') || '';
+        const cleanSrc = rawSrc.split('?')[0];
+        const match = cleanSrc.match(/^(.*?)(\.[^./]+)$/);
+        if (!match) {
+          showImageFallbackBox(img);
+          return;
+        }
+
+        const baseName = match[1];
+        const currentExt = match[2];
+        const step = Number(img.dataset.fallbackStep || '0');
+        const candidates = IMAGE_EXT_FALLBACKS.filter(ext => ext !== currentExt);
+
+        if (step < candidates.length) {
+          img.dataset.fallbackStep = String(step + 1);
+          img.src = `${baseName}${candidates[step]}`;
+          return;
+        }
+
+        showImageFallbackBox(img);
+      } catch (err) {
+        showImageFallbackBox(img);
+      }
+    }
 
     // Complete O & N PARIS - 20 Unique Articles (1 exemplaire each, 1.jpg to 20.jpg, prices strictly in €)
     const products = [
@@ -1100,7 +1153,7 @@
       return `${amountEUR.toLocaleString('fr-FR')} €`;
     }
 
-    // Product Visual Component: Displays individual photo (1.jpg..20.jpg) without exposing .jpg filenames in text
+    // Product Visual Component: Displays individual photo without exposing extensions in visible text
     function getProductMediaHTML(product, heightClass = 'aspect-[3/3.6]') {
       const codeNum = String(product.id).padStart(2, '0');
       return `
@@ -1109,9 +1162,9 @@
             src="${product.image}"
             alt="${product.name} (N° ${codeNum} — Pièce unique — Taille standard)"
             class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            onerror="handleImageFallback(this)"
           />
-          <div class="hidden w-full h-full zellige-bg flex flex-col items-center justify-center p-5 text-center" style="background-color: ${product.palette.bg}30;">
+          <div class="hidden w-full h-full zellige-bg flex-col items-center justify-center p-5 text-center" style="background-color: ${product.palette.bg}30;">
             <div class="w-14 h-14 rounded-full border border-ochre/45 bg-cream/95 flex items-center justify-center mb-3 shadow-xs">
               <span class="font-serif text-base font-semibold text-charcoal">N°${codeNum}</span>
             </div>
@@ -1368,7 +1421,7 @@
       container.innerHTML = cart.map(item => `
         <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-sand/50 border border-ochre/25">
           <div class="flex items-center gap-3 min-w-0">
-            <img src="${item.image}" alt="${item.name}" class="w-12 h-14 rounded-lg object-cover border border-ochre/30 bg-cream flex-shrink-0" onerror="this.style.display='none'" />
+            <img src="${item.image}" alt="${item.name}" class="w-12 h-14 rounded-lg object-cover border border-ochre/30 bg-cream flex-shrink-0" onerror="handleImageFallback(this)" />
             <div class="space-y-0.5 min-w-0">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[10px] font-mono text-terracotta font-semibold">N°${String(item.id).padStart(2, '0')}</span>
@@ -1440,7 +1493,7 @@
       };
     }
 
-    // Build Full Itemized Order Summary String (without displaying raw recipient emails or .jpg filenames)
+    // Build Full Itemized Order Summary String (without displaying raw recipient emails or image filenames)
     function buildOrderSummary(customer) {
       const totalEUR = cart.reduce((sum, item) => sum + item.priceEUR, 0);
 
