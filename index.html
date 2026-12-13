@@ -1681,6 +1681,27 @@
       renderProducts();
       renderCart();
     });
+
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    function forceTopOnLoad() {
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
+    window.addEventListener('pageshow', () => {
+      forceTopOnLoad();
+      setTimeout(forceTopOnLoad, 50);
+      setTimeout(forceTopOnLoad, 250);
+    });
+
+    window.addEventListener('load', forceTopOnLoad);
   </script>
 </body>
 </html>
